@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大鹏评论台 · 抖音评论区的客户，接住一个是一个</title>
+<meta name="description" content="大鹏评论台是本地 Windows 客户端：关键词命中后把评论收进待确认队列，配好话术你点一下确认就回过去。不漏人、不说错话，还有线索台账。一机一码，一次性买断。">
+<meta name="theme-color" content="#0B2A5B">
+
+<!-- ==================================================================
+     ★ 站点配置区：日常维护只改这一段，下面的样式与逻辑都不用动
+     ================================================================== -->
+<script>
+var CONFIG = {
+  /* 客服微信号：全站所有「立即获取」按钮弹出的微信号 */
+  WECHAT: 'm887758',
+
+  /* 价格显示开关：true = 显示具体价格；false = 全站价格改为「价格私聊获取」 */
+  SHOW_PRICE: true,
+
+  /* 收款码图片地址：把图片放在本文件同级目录后填相对路径，如 'assets/pay-qr.png'
+     留空 '' = 不显示收款码区块（自动隐藏，用 CSS 占位块） */
+  PAY_QR: 'pay-qr.jpg',
+
+  /* 产品版本号：显示在页脚 */
+  VERSION: 'v0.2.8',
+
+  /* 价格（元）：只保留 4 个真实可交付的收费点，改这里，页面所有价格同步更新
+     SINGLE 单机版买断（含首年 1 次免费换绑）
+     COACH  陪跑版（单机版全部 + 首次上手陪跑）
+     REBIND 换机重装 / 次（首年首次免费）
+     PACK   行业规则包 / 套 */
+  PRICE: {
+    SINGLE: 298,
+    COACH: 498,
+    REBIND: 69,
+    PACK: 99
+  }
+};
+</script>
+
+<style>
+:root{
+  --ink-950:#061529;
+  --navy:#0B2A5B;
+  --ink-800:#0E3266;
+  --ink-700:#123E7A;
+  --accent:#1E5BD6;
+  --accent-050:#EEF3FE;
+  --accent-100:#DCE7FC;
+  --text:#0B1F3D;
+  --muted:#5B6B8C;
+  --muted-2:#8393AE;
+  --ok:#0AA86A;
+  --ok-bg:#E6F7F0;
+  --warn:#C0271C;
+  --warn-bg:#FDEFED;
+  --line:#E3E9F2;
+  --paper:#F5F8FC;
+  --white:#FFFFFF;
+  --sh-sm:0 2px 8px rgba(11,31,61,.05);
+  --sh-md:0 12px 30px rgba(11,31,61,.08);
+  --sh-lg:0 26px 60px rgba(6,21,41,.24);
+  --r-card:20px;
+  --max:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--text);background:#fff;font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:900;letter-spacing:-1px;line-height:1.26}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.sec{padding:84px 0}
+.sec--paper{background:var(--paper)}
+.sec--white{background:#fff}
+.sec-head{max-width:740px}
+.kicker{
+  display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  background:var(--accent-050);padding:6px 13px;border-radius:999px;line-height:1.5;
+}
+.kicker--onDark{color:#CBDBF4;background:rgba(255,255,255,.13)}
+h2.h2{font-size:clamp(26px,3.3vw,40px);margin:18px 0 14px;letter-spacing:-1.4px}
+.lead{font-size:16.5px;color:var(--muted);max-width:680px}
+.lead--onDark{color:rgba(255,255,255,.74)}
+.sec-head--center{margin:0 auto;text-align:center}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:15px 30px;border-radius:999px;font-size:15.5px;font-weight:800;
+  line-height:1.2;white-space:nowrap;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn--light{background:#fff;color:var(--navy);box-shadow:0 12px 28px rgba(0,0,0,.24)}
+.btn--light:hover{box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.btn--ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.34)}
+.btn--ghost:hover{background:rgba(255,255,255,.14)}
+.btn--primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px rgba(30,91,214,.3)}
+.btn--primary:hover{background:#1A4FBC}
+.btn--dark{background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(11,42,91,.24)}
+.btn--dark:hover{background:var(--ink-700)}
+.btn--block{display:flex;width:100%}
+
+/* ---------- 顶部导航 ---------- */
+.nav{
+  position:sticky;top:0;z-index:90;background:rgba(255,255,255,.9);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav__in{display:flex;align-items:center;gap:28px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;letter-spacing:-.3px;flex:0 0 auto}
+.logo__mark{
+  width:32px;height:32px;border-radius:10px;background:var(--navy);color:#fff;
+  display:grid;place-items:center;font-size:16px;font-weight:900;letter-spacing:0;flex:0 0 auto;
+}
+.nav__menu{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--muted);font-weight:600}
+.nav__menu a:hover{color:var(--navy)}
+.nav .btn{padding:11px 22px;font-size:14.5px}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;padding:76px 0 82px;
+  background:
+    radial-gradient(920px 480px at 84% -12%,rgba(30,91,214,.42),transparent 62%),
+    radial-gradient(700px 420px at 4% 110%,rgba(18,62,122,.6),transparent 60%),
+    linear-gradient(152deg,#061529 0%,#0B2A5B 46%,#123E7A 100%);
+  background-color:#0B2A5B;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(72% 62% at 50% 40%,#000,transparent 78%);
+  mask-image:radial-gradient(72% 62% at 50% 40%,#000,transparent 78%);
+}
+.hero__in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.13;letter-spacing:-2.2px;margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:#93B9F2}
+.hero__sub{font-size:16.5px;line-height:1.8;color:rgba(255,255,255,.76);max-width:520px}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 14px}
+.hero__note{font-size:13.5px;color:rgba(255,255,255,.74);letter-spacing:.2px}
+
+/* ---------- 首屏模拟卡 ---------- */
+.mock{background:#fff;border-radius:var(--r-card);box-shadow:var(--sh-lg);padding:20px;color:var(--text)}
+.mock__head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.mock__title{display:flex;align-items:center;gap:9px;font-weight:900;font-size:15px;letter-spacing:-.3px;color:var(--navy)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(10,168,106,.16);flex:0 0 auto}
+.badge-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--ok);background:var(--ok-bg);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.mock__count{font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.mock__list{display:flex;flex-direction:column;gap:10px;padding:13px 0 3px}
+.mitem{background:#F7FAFE;border:1px solid #E6EDF7;border-radius:14px;padding:12px 13px}
+.mitem__top{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.avatar{width:25px;height:25px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto}
+.mitem__name{font-size:12.5px;font-weight:800;color:var(--navy)}
+.chip-hit{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-100);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.mitem__body{font-size:12.5px;color:#31465F;line-height:1.6;margin-bottom:7px}
+.mitem__reply{background:#fff;border:1px dashed #C7D6EA;border-radius:10px;padding:8px 10px;font-size:12px;color:#3E5268;line-height:1.55}
+.mitem__reply b{color:var(--accent)}
+.mitem__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:11.5px;color:var(--muted-2)}
+.mitem__left{font-weight:800;color:#A1600A;background:#FFF3DF;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.mock__foot{margin-top:11px;padding-top:11px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);text-align:center}
+
+/* ---------- 通用 ---------- */
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:26px 24px;box-shadow:var(--sh-sm);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+
+/* 痛点 */
+.pain__num{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--accent);margin-bottom:10px}
+.pain h3{font-size:18.5px;letter-spacing:-.5px;margin-bottom:8px}
+.pain p{font-size:14.5px;color:var(--muted);line-height:1.72}
+
+/* 立场 */
+.stance{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.sitem{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.sitem__tick{width:28px;height:28px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:0 0 auto;font-size:14px;font-weight:900;margin-top:2px}
+.sitem h3{font-size:16.5px;letter-spacing:-.3px;margin-bottom:6px}
+.sitem p{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* 人群自检 */
+.who-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+.who{display:flex;flex-direction:column;padding:24px 22px}
+.who__no{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--accent);margin-bottom:10px}
+.who h3{font-size:19px;letter-spacing:-.5px;margin-bottom:9px}
+.who__scene{font-size:14.5px;color:var(--ink-700);line-height:1.72;margin-bottom:15px}
+.who__day{margin-top:auto;padding-top:13px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted);line-height:1.68}
+.who__day b{color:var(--navy);font-weight:900}
+.who__edge{margin-top:22px;padding:16px 20px;background:var(--paper);border-left:4px solid var(--navy);border-radius:0 12px 12px 0;font-size:15px;color:var(--ink-800);line-height:1.72;letter-spacing:-.2px}
+.who__edge b{color:var(--navy);font-weight:900}
+.who__pre{margin-bottom:15px;padding:10px 12px;background:#FBF8F4;border:1px solid #EEE3D6;border-radius:11px;font-size:12.8px;color:#6B5A44;line-height:1.64}
+.who__pre b{display:block;font-size:11px;letter-spacing:.08em;color:#A9762E;font-weight:900;margin-bottom:3px}
+.who__basis{margin-bottom:10px;padding:10px 12px;background:#F5F8FD;border:1px solid #E1EAF9;border-radius:11px;font-size:12.8px;color:#41506B;line-height:1.64}
+.who__basis b{display:block;font-size:11px;letter-spacing:.08em;color:var(--navy);font-weight:900;margin-bottom:3px}
+.who--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:0 30px;align-items:start}
+.who--wide .who__col{display:flex;flex-direction:column;min-width:0}
+.prereq{margin-top:18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:0 18px 18px 0;padding:22px 26px}
+.prereq__head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.prereq__head h3{font-size:17.5px;letter-spacing:-.4px}
+.prereq__head span{font-size:11.5px;font-weight:900;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}
+.prereq__lead{font-size:14.5px;color:var(--ink-800);line-height:1.72;margin-bottom:14px}
+.prereq__list{display:grid;gap:9px}
+.prereq__list li{position:relative;padding-left:16px;font-size:14px;color:var(--muted);line-height:1.68}
+.prereq__list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.prereq__list b{color:var(--navy);font-weight:900}
+.notfor{margin-top:22px;background:#FBF8F4;border:1px solid #EEE3D6;border-radius:20px;padding:24px 26px}
+.notfor__head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.notfor__head h3{font-size:17.5px;letter-spacing:-.4px}
+.notfor__head span{font-size:11.5px;font-weight:900;letter-spacing:.09em;color:#A9762E;text-transform:uppercase}
+.notfor__list{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;list-style:none}
+.notfor__list li{display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.66}
+.notfor__list i{flex:0 0 auto;font-style:normal;font-weight:900;color:#B4803A;margin-top:1px}
+.who-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.who-cta p{font-size:14.5px;color:var(--muted);line-height:1.6}
+@media(max-width:720px){
+  .who-grid{grid-template-columns:1fr}
+  .who--wide{grid-template-columns:1fr;gap:0}
+  .who__edge{padding:14px 16px;font-size:14px}
+  .prereq{padding:18px 16px;border-radius:0 14px 14px 0}
+  .notfor{padding:20px 18px}
+  .notfor__list{grid-template-columns:1fr}
+}
+
+/* 功能卡 */
+.fcard{position:relative;display:flex;flex-direction:column;gap:10px}
+.fcard__icon{width:42px;height:42px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:900;letter-spacing:0}
+.fbadge{position:absolute;top:24px;right:24px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;color:var(--accent);background:var(--accent-050);white-space:nowrap}
+.fbadge--ok{color:var(--ok);background:var(--ok-bg)}
+.fbadge--warn{color:#9A6512;background:#FFF4E0}
+.fcard h3{font-size:16.5px;letter-spacing:-.4px;margin-top:4px}
+.fcard p{font-size:14px;color:var(--muted);line-height:1.68}
+.fcard__param{margin-top:auto;font-size:12.5px;color:var(--ink-700);background:var(--accent-050);border:1px solid #E1EAF9;border-radius:10px;padding:8px 11px;line-height:1.55}
+.fcard__param b{font-weight:900;color:var(--navy)}
+
+/* 对比表 */
+.cmp-wrap{overflow:hidden;border-radius:var(--r-card);border:1px solid var(--line);background:#fff;box-shadow:var(--sh-sm)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cmp th,table.cmp td{padding:16px 20px;text-align:left;vertical-align:top;line-height:1.65}
+table.cmp thead th{background:var(--navy);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:0}
+table.cmp thead th:first-child{color:rgba(255,255,255,.62);font-weight:700}
+table.cmp tbody tr+tr th,table.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+table.cmp tbody th{width:132px;font-weight:800;color:var(--navy);background:#F7FAFE;font-size:13.5px;letter-spacing:0}
+table.cmp td{color:#3E5268}
+table.cmp td.us{color:var(--text);font-weight:600}
+table.cmp td.us strong{color:var(--accent)}
+.cmp-note{margin-top:16px;font-size:13.5px;color:#7A2C24;background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:10px;padding:14px 16px;line-height:1.78}
+.cmp-note b{color:var(--warn)}
+
+/* 测算器 */
+.calc{border-radius:24px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;color:#fff;
+  background:radial-gradient(700px 300px at 88% 0%,rgba(30,91,214,.42),transparent 66%),linear-gradient(150deg,#0B2A5B,#123E7A);}
+.calc__form{display:flex;flex-direction:column;gap:26px}
+.field__label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14.5px;color:rgba(255,255,255,.86);font-weight:600}
+.field__val{font-size:20px;font-weight:900;color:#fff;letter-spacing:-.5px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,.2);margin-top:14px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:pointer;border:0}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;cursor:pointer}
+.calc__out{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:26px}
+.calc__row+.calc__row{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13)}
+.calc__label{font-size:13.5px;color:rgba(255,255,255,.78);font-weight:600}
+.calc__num{font-size:clamp(28px,3.6vw,38px);font-weight:900;letter-spacing:-1.6px;line-height:1.2;margin-top:4px}
+.calc__num span{font-size:16px;font-weight:800;letter-spacing:0;margin-left:3px;color:rgba(255,255,255,.64)}
+.calc__disc{margin-top:20px;font-size:12.5px;color:rgba(255,255,255,.72);line-height:1.75}
+
+/* 流程 */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.fstep{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:26px 22px;box-shadow:var(--sh-sm)}
+.fstep__n{font-size:13px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--navy);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:14px}
+.fstep h3{font-size:16.5px;letter-spacing:-.4px;margin-bottom:7px}
+.fstep p{font-size:13.8px;color:var(--muted);line-height:1.68}
+
+/* 价格 */
+.price-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;margin-top:34px;align-items:start}
+.pmain{color:#fff;border-radius:24px;padding:36px;position:relative;overflow:hidden;
+  background:radial-gradient(600px 300px at 100% 0%,rgba(30,91,214,.5),transparent 62%),linear-gradient(160deg,#0B2A5B,#0E3266);}
+.pmain__tag{display:inline-block;font-size:11.5px;font-weight:900;color:var(--navy);background:#93B9F2;padding:4px 11px;border-radius:999px}
+.pmain h3{font-size:22px;margin:14px 0 4px;letter-spacing:-.6px}
+.pmain__price{display:flex;align-items:flex-end;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.pmain__price .big{font-size:54px;font-weight:900;letter-spacing:-3px;line-height:1}
+.pmain__price .unit{font-size:14px;color:rgba(255,255,255,.62);padding-bottom:8px;font-weight:700}
+.pmain__old{font-size:13px;color:#A9C4ED}
+.pmain ul{margin:20px 0 24px;display:flex;flex-direction:column;gap:10px}
+.pmain li{font-size:14px;color:rgba(255,255,255,.82);display:flex;gap:9px;line-height:1.6}
+.pmain li i{color:#93B9F2;font-style:normal;font-weight:900;flex:0 0 auto}
+.pmain__hint{font-size:12.5px;color:rgba(255,255,255,.7);margin-top:12px;text-align:center}
+.psub{display:flex;flex-direction:column;gap:16px}
+.psub__card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh-sm)}
+.psub__card h3{font-size:16.5px;letter-spacing:-.3px}
+.psub__price{font-size:30px;font-weight:900;letter-spacing:-1.4px;margin:8px 0 4px}
+.psub__price span{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:0;margin-left:4px}
+.psub__card p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.addons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.addon{background:#F7FAFE;border:1px solid #E3EBF6;border-radius:16px;padding:18px 20px}
+.addon h4{font-size:14.5px;font-weight:900;letter-spacing:-.2px;margin-bottom:4px;color:var(--navy)}
+.addon p{font-size:13px;color:var(--muted);line-height:1.6}
+.addon .price{font-weight:900;color:var(--text)}
+.risk{margin-top:26px;background:var(--warn-bg);border:1px solid #F3D2CD;border-left:4px solid var(--warn);border-radius:14px;padding:20px 22px}
+.risk h4{font-size:15px;color:var(--warn);margin-bottom:10px;letter-spacing:-.2px}
+.risk p{font-size:13.8px;color:#7A2C24;line-height:2}
+.pay-block{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.pay-qr{width:168px;height:168px;border-radius:14px;border:1px solid var(--line);background:#fff;object-fit:contain;flex:0 0 auto}
+.pay-qr-ph{width:132px;height:132px;border-radius:14px;border:1px dashed #C6D5E6;background:#F7FAFE;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--muted-2);padding:10px;flex:0 0 auto;line-height:1.5}
+.pay-block__txt{flex:1 1 240px;min-width:0}
+.pay-block__txt h4{font-size:15px;margin-bottom:6px}
+.pay-block__txt p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.pay-block__txt .wx-inline{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;color:var(--navy);word-break:break-all}
+
+/* FAQ */
+.faq-list{margin-top:32px;border-top:1px solid var(--line)}
+details.faq{border-bottom:1px solid var(--line)}
+details.faq summary{list-style:none;display:flex;align-items:flex-start;gap:14px;justify-content:space-between;padding:22px 4px;font-size:16px;font-weight:800;letter-spacing:-.3px;cursor:pointer;color:var(--navy)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";flex:0 0 auto;font-size:22px;font-weight:400;color:var(--accent);line-height:1;margin-top:2px}
+details.faq[open] summary::after{content:"\2013"}
+details.faq .answer{padding:0 40px 24px 4px;font-size:14.5px;color:var(--muted);line-height:1.8}
+details.faq .answer b{color:var(--text)}
+details.faq .answer .flag{color:var(--warn);font-weight:800}
+
+/* 页脚 */
+.footer{background:var(--ink-950);color:rgba(255,255,255,.6);padding:54px 0 32px;font-size:13.5px}
+.footer__top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer__brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:900;font-size:16px;letter-spacing:-.3px}
+.footer__brand .logo__mark{background:#fff;color:var(--ink-950)}
+.footer__desc{margin-top:12px;max-width:440px;line-height:1.75;color:rgba(255,255,255,.5);font-size:13px}
+.footer__links{display:flex;gap:24px;flex-wrap:wrap;font-size:13.5px;align-content:flex-start}
+.footer__links a:hover{color:#fff}
+.footer__disc{margin-top:22px;font-size:12.5px;line-height:1.85;color:rgba(255,255,255,.56)}
+.footer__meta{margin-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.32)}
+
+/* 弹窗 */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,21,41,.64);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal.is-open{display:flex}
+.modal__card{background:#fff;border-radius:24px;padding:32px;width:100%;max-width:420px;box-shadow:var(--sh-lg);position:relative;text-align:center}
+.modal__close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:var(--muted);background:var(--paper)}
+.modal__close:hover{background:var(--line);color:var(--navy)}
+.modal h3{font-size:20px;letter-spacing:-.5px;margin-bottom:8px;color:var(--navy)}
+.modal__sub{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.wx-box{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F7FAFE;border:1px dashed #C6D5E6;border-radius:14px;padding:15px 17px;margin-bottom:14px}
+.wx-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:800;color:var(--navy);word-break:break-all;text-align:left}
+.btn-copy{flex:0 0 auto;background:var(--navy);color:#fff;font-size:13px;font-weight:800;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.btn-copy:hover{background:var(--ink-700)}
+.modal__tips{font-size:12.5px;color:var(--muted);line-height:1.75;text-align:left;background:var(--paper);border-radius:12px;padding:14px 16px}
+.modal__tips b{color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%) translateY(12px);background:rgba(11,42,91,.96);color:#fff;font-size:13.5px;font-weight:700;padding:11px 22px;border-radius:999px;z-index:300;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.is-show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 价格开关 */
+html.no-price .p-num{display:none!important}
+.p-alt{display:none}
+html.no-price .p-alt{display:inline}
+section[id],div[id]{scroll-margin-top:82px}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:1000px){
+  .nav__menu{display:none}
+  .hero__in{grid-template-columns:1fr;gap:38px}
+  .hero{padding:54px 0 62px}
+  .grid-4,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc{grid-template-columns:1fr;gap:28px;padding:30px}
+  .price-grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .addons{grid-template-columns:1fr}
+  .stance{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .sec{padding:58px 0}
+  .wrap{padding:0 18px}
+  .nav__in{height:60px;gap:10px}
+  .logo{font-size:15px}
+  .nav .btn{padding:9px 15px;font-size:12.5px}
+  .hero{padding:42px 0 50px}
+  .hero h1{letter-spacing:-1.5px;margin:15px 0 13px}
+  .hero__sub{font-size:15px}
+  .hero__btns{gap:10px;margin:22px 0 12px}
+  .hero__btns .btn{flex:1 1 100%;padding:14px 20px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .mock{padding:16px;border-radius:18px}
+  .mitem__body,.mitem__reply{font-size:12px}
+  .calc__num{letter-spacing:-1px}
+  .flow{grid-template-columns:1fr;gap:12px}
+  .pmain{padding:26px}
+  .pmain__price .big{font-size:44px;letter-spacing:-2px}
+  .footer__top{flex-direction:column;gap:22px}
+  .footer__links{gap:16px}
+  details.faq summary{font-size:15px;padding:18px 2px}
+  details.faq .answer{padding:0 10px 20px 2px;font-size:14px}
+  .modal__card{padding:26px 20px}
+  .pay-block{gap:18px;padding:20px}
+  .pay-qr{width:148px;height:148px}
+  .pay-qr-ph{width:108px;height:108px}
+  /* 表格转卡片 */
+  table.cmp thead{display:none}
+  table.cmp,table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block;width:auto}
+  table.cmp tr{border-top:1px solid var(--line);padding:16px 18px}
+  table.cmp tr:first-child{border-top:0}
+  table.cmp tbody th{width:auto;background:none;padding:0 0 10px;font-size:15px;color:var(--navy);border:0;letter-spacing:-.3px}
+  table.cmp td{padding:9px 0;border:0!important;font-size:13.6px}
+  table.cmp td::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--muted-2);margin-bottom:3px}
+  table.cmp td.us{background:#F4F8FE;border-radius:12px;padding:12px 14px;margin-top:6px}
+  table.cmp td.us::before{color:var(--accent)}
+  .cmp-wrap{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+/* ---------- 下单信息生成器 ---------- */
+.order-gen{margin-top:20px;background:linear-gradient(180deg,#F7FAFE,#FFFFFF);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--sh-sm)}
+.order-gen__head h4{font-size:16px;color:var(--navy);display:flex;align-items:center;gap:10px;flex-wrap:wrap;letter-spacing:-.2px}
+.order-gen__tag{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--accent);background:var(--accent-050);border:1px solid var(--accent-100);border-radius:999px;padding:3px 9px}
+.order-gen__head p{font-size:13px;color:var(--muted);line-height:1.7;margin-top:7px}
+.order-gen__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:18px}
+.order-gen__col{min-width:0}
+.og-label{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--muted-2);margin-bottom:8px}
+.og-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.og-opt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:13.5px;font-weight:800;color:var(--navy);text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.og-opt:hover{border-color:#BFD3F0}
+.og-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.og-opt.is-on{border-color:var(--accent);background:var(--accent-050);box-shadow:0 0 0 3px rgba(30,91,214,.1)}
+.og-opt b{font-size:12px;font-weight:800;color:var(--muted);display:block}
+.og-opt.is-on b{color:var(--accent)}
+.og-opt b .p-alt{display:none}
+.no-price .og-opt b .p-num{display:none}
+.no-price .og-opt b .p-alt{display:inline}
+.og-input{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s}
+.og-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,91,214,.12)}
+.og-input::placeholder{color:#A9B6CB;font-size:12.5px}
+.og-help{margin-top:9px;font-size:12.5px;color:var(--muted)}
+.og-help summary{cursor:pointer;font-weight:800;color:var(--accent);list-style:none;display:inline-flex;align-items:center;gap:6px}
+.og-help summary::-webkit-details-marker{display:none}
+.og-help summary::before{content:"?";width:15px;height:15px;border-radius:50%;background:var(--accent-050);border:1px solid var(--accent-100);color:var(--accent);font-size:10px;font-weight:900;display:grid;place-items:center;flex:0 0 auto}
+.og-help[open] summary{margin-bottom:6px}
+.og-help div{line-height:1.75}
+.og-idrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.og-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15.5px;font-weight:900;letter-spacing:.03em;color:var(--navy);background:#fff;border:1px dashed #C6D5E6;border-radius:10px;padding:8px 12px;word-break:break-all}
+.og-refresh{flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--navy);font:inherit;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer}
+.og-refresh:hover{border-color:#BFD3F0;background:var(--paper)}
+.og-out{margin:10px 0 0;background:#061529;color:#DCE7FC;border-radius:12px;padding:13px 15px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.85;white-space:pre-wrap;word-break:break-all;min-height:150px;box-sizing:border-box}
+.og-actions{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}
+.og-actions .btn{font-size:13.5px;padding:12px 16px}
+.og-remark{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:break-all}
+.og-remark b{color:var(--navy);font-family:ui-monospace,Menlo,Consolas,monospace}
+.pay-remark{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:break-all}
+.pay-remark b{color:var(--navy);font-family:ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:900px){
+  .order-gen{padding:18px}
+  .order-gen__body{grid-template-columns:1fr;gap:18px}
+  .og-id{font-size:14.5px}
+  .og-out{font-size:12px;min-height:0}
+  .og-actions .btn{flex:1 1 100%;justify-content:center}
+}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ============ 顶部导航 ============ -->
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top"><span class="logo__mark">鹏</span>大鹏评论台</a>
+    <nav class="nav__menu">
+      <a href="#what">是什么</a>
+      <a href="#who">适合谁</a>
+      <a href="#feature">能力</a>
+      <a href="#compare">对比</a>
+      <a href="#calc">算一笔</a>
+      <a href="#flow">流程</a>
+      <a href="#pricing">价格</a>
+      <a href="#faq">问答</a>
+    </nav>
+    <a class="btn btn--dark" href="#pricing">
+      <span class="p-num">立即获取 ¥<span class="js-price" data-p="SINGLE">298</span></span>
+      <span class="p-alt">立即获取</span>
+    </a>
+  </div>
+</header>
+
+<!-- ============ 1. 首屏 ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero__in">
+    <div>
+      <span class="kicker kicker--onDark">本地客户端 · 一机一码买断 · 数据只存本机</span>
+      <h1>客户不是不来，<br>是你<em>没接住</em></h1>
+      <p class="hero__sub">抖音上同行和同类热门视频的公开评论区里，问价、问地址、问还有没有货的人，一条条都在。大鹏评论台按你的行业词把它们找出来，先给视频的问价意图打分，再把命中的人收进队列——配好话术，你点一下确认就回过去，不漏人，不说错话，还有台账。</p>
+      <div class="hero__btns">
+        <a class="btn btn--light" href="#pricing">立即获取 →</a>
+        <a class="btn btn--ghost" href="#feature">看它怎么工作</a>
+      </div>
+      <p class="hero__note">
+        <span class="p-num">一次性 ¥<span class="js-price" data-p="SINGLE">298</span> · 买断永久可用 · 一台电脑一码</span>
+        <span class="p-alt">一次性买断 · 永久可用 · 一台电脑一码</span>
+      </p>
+    </div>
+
+    <div class="mock" aria-label="待确认队列界面示意">
+      <div class="mock__head">
+        <div class="mock__title">待确认队列 <span class="badge-live"><span class="dot"></span>运行中</span></div>
+        <div class="mock__count">今日 3 条</div>
+      </div>
+      <div class="mock__list">
+        <div class="mitem">
+          <div class="mitem__top">
+            <span class="avatar">小</span>
+            <span class="mitem__name">小*</span>
+            <span class="chip-hit">命中：多少钱</span>
+          </div>
+          <p class="mitem__body">这个多少钱啊？我这边想拿两套</p>
+          <div class="mitem__reply"><b>建议回复：</b>亲，单套 {价格}，两套一起拿是 {两套价}，今天下单今天发。</div>
+          <div class="mitem__foot"><span class="mitem__left">剩余 <span class="js-count" data-sec="142">142</span>s</span><span>话术模板 · 待你确认</span></div>
+        </div>
+        <div class="mitem">
+          <div class="mitem__top">
+            <span class="avatar">A</span>
+            <span class="mitem__name">A*</span>
+            <span class="chip-hit">命中：还有货</span>
+          </div>
+          <p class="mitem__body">还有货吗？昨天那个链接点进去就没库存了</p>
+          <div class="mitem__reply"><b>建议回复：</b>在的，今天刚补上 {库存} 件，链接我私发给你，拍下备注“评论来的”给你留一份。</div>
+          <div class="mitem__foot"><span class="mitem__left">剩余 <span class="js-count" data-sec="96">96</span>s</span><span>话术模板 · 待你确认</span></div>
+        </div>
+        <div class="mitem">
+          <div class="mitem__top">
+            <span class="avatar">婷</span>
+            <span class="mitem__name">婷*</span>
+            <span class="chip-hit">命中：怎么买</span>
+          </div>
+          <p class="mitem__body">怎么买呀，能发到 xx 市吗</p>
+          <div class="mitem__reply"><b>建议回复：</b>可以发的，{发货时效} 内到。下单方式我说一下：{下单步骤}，不清楚随时问我。</div>
+          <div class="mitem__foot"><span class="mitem__left">剩余 <span class="js-count" data-sec="61">61</span>s</span><span>话术模板 · 待你确认</span></div>
+        </div>
+      </div>
+      <div class="mock__foot">3 条待确认 · 180 秒未确认自动跳过</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 人群自检 ============ -->
+<section class="sec sec--white" id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">who it's for</span>
+      <h2 class="h2">先对号：你想从哪条路过客</h2>
+      <p class="lead">它做的是主动获客这一段——按行业词搜片、给目标视频的问价意图打分、挑有人问价的评论区去接、把每一次接触记进台账。下面五种人，对上一种就够了；一种都对不上，先别买。</p>
+    </div>
+    <p class="who__edge"><b>先把边界说清：</b>它的输入是<b>别人的公开评论区</b>——按你给的行业词搜出来的同类视频、同行的爆款视频，把<b>热评里已经在问价的人</b>找出来、回过去，记进台账。它不制造流量，也不保证涨粉；<b>你自己评论区热不热闹，跟它能不能干活没关系</b>。</p>
+    <div class="who-grid">
+      <article class="card who">
+        <div class="who__no">01 / 对号</div>
+        <h3>行业词明确、想抢同行爆款的本地生意</h3>
+        <p class="who__scene">装修、齿科、教培、二手车这类，行业词一说就能对上整批视频。同行那几条爆款底下，热评里本来就有人在问价、问地址、问怎么收费——那批人一直在，只是不在你号里。</p>
+        <p class="who__basis"><b>靠什么做到</b>按你规则里的行业词去<b>搜片取视频</b>（不是盲刷推荐流）；给每条片子的<b>问价意图打分</b>，只在热评里有人问价的片子上留评；碰到追问的，再用<b>二级回复</b>接一句。</p>
+        <p class="who__pre"><b>对号前提</b>① 行业词具体，不是“服务”“好物”这种宽泛词；② 同行视频评论区开着，热评里确实有人问价；③ 客单价撑得住“从公开评论区聊到私信”这段路。</p>
+        <p class="who__day">你的日常：白天在店里忙，收工才翻手机，<b>问价的早被同行接走了</b>。</p>
+      </article>
+      <article class="card who">
+        <div class="who__no">02 / 对号</div>
+        <h3>有内容、但一直没咨询的中小号</h3>
+        <p class="who__scene">片子拍得不差，播放也有，就是没人来问。问题往往不在内容，在客户根本没走到你这条视频前面。</p>
+        <p class="who__basis"><b>靠什么做到</b><b>搜索取片</b>找到同类热门视频，<b>问价打分</b>挑出热评里正在问价的那几条去留评；同一条文案由<b>变体池</b>轮换改写，不至于几十条一模一样被折叠。</p>
+        <p class="who__pre"><b>对号前提</b>① 客单价能承受“从公开评论区聊起来”这个节奏，不是九块九秒发；② 目标是来咨询，不是涨粉；③ 愿意照归因数据反过来调话术。</p>
+        <p class="who__day">你的日常：数据面板看半天，评论翻到底，<b>一个主动来问的都没有</b>。</p>
+      </article>
+      <article class="card who">
+        <div class="who__no">03 / 对号</div>
+        <h3>刚开号、怕被限流的号</h3>
+        <p class="who__scene">号刚起，权重还没养起来，既不敢多动，又不想干等着看同行接单。</p>
+        <p class="who__basis"><b>靠什么做到</b><b>低频安全档位</b>：新号档每天 8 条评论、5 条回复，两次动作最小间隔 180 秒，间隔带随机抖动，且只在设定的工作时段内动作。</p>
+        <p class="who__pre"><b>对号前提</b>① 接受日产量就这么多，不追求一天几十条；② 愿意先跑短时段观察几天再加；③ 知道档位默认是关的，要你自己打开才生效。</p>
+        <p class="who__day">你的日常：想动不敢动，一天发两条还怕被限，<b>手一停就彻底停</b>。</p>
+      </article>
+      <article class="card who">
+        <div class="who__no">04 / 对号</div>
+        <h3>要台账、要向团队交数据的人</h3>
+        <p class="who__scene">两三个人管一个号，老板每周要问一句：这周捞了多少人、回了多少、后面聊成了几单。现在这些问题只能靠回忆答。</p>
+        <p class="who__basis"><b>靠什么做到</b><b>截流归因</b>逐条落记录：哪条视频、哪个关键词、回给谁、有没有后续，可汇总也可导出 CSV；<b>客资清单</b>直接带抖音主页链接和开场话术，照着跟进就行。</p>
+        <p class="who__pre"><b>对号前提</b>① 愿意看数据、按数据调话术，不是只看总数；② 单账号单机就够用，不需要多账号矩阵；③ 私信仍由你自己发出去。</p>
+        <p class="who__day">你的日常：谁问过、聊到哪一步，<b>散在微信聊天和备忘录里</b>。</p>
+      </article>
+      <article class="card who who--wide">
+        <div class="who__col">
+          <div class="who__no">05 / 对号</div>
+          <h3>想先摸清市场、再决定怎么打的人</h3>
+          <p class="who__scene">还没想好主打哪个词、对准哪批人。比起先花钱投，更想先看清同行评论区里客户到底在问什么、问的是哪一档人。</p>
+          <p class="who__day">你的日常：选题凭感觉定，发完才发现<b>问的人根本不在这一层</b>。</p>
+        </div>
+        <div class="who__col">
+          <p class="who__basis"><b>靠什么做到</b><b>雷达客资挖掘</b>抓同行评论区，按付费意愿分强 / 弱 / 无关三档，出的是名单；同一批原话还能<b>反推选题</b>，把客户最常问的那几句整理成可直接拍的题目。</p>
+          <p class="who__pre"><b>对号前提</b>① 接受它只出名单和选题，不替你发私信；② 名单要你自己接着聊；③ 抓取时工具台已登录抖音。</p>
+        </div>
+      </article>
+    </div>
+    <div class="prereq">
+      <div class="prereq__head">
+        <h3>买之前必须知道：装上不等于在用</h3>
+        <span>before you buy</span>
+      </div>
+      <p class="prereq__lead">它出厂是保守状态：总开关、目标视频打分、评论引导语、低频限流默认都是关的，装上不配置就只是把看到的东西记下来，不会替你发出任何一条评论。</p>
+      <ul class="prereq__list">
+        <li><b>默认关闭，走「一键跑完」时由本次运行替你打开：</b>总开关、目标视频打分、评论引导语、低频限流默认是关的；点「一键跑完」跑流程时，这几项会在这一次运行里临时置为开启，只对本次运行生效，不改动你保存的设置。</li>
+        <li><b>默认已经开着：</b>文案变体池（同一条换着说法）、截流归因（每次接触落记录）、同行原话反推选题。</li>
+        <li><b>发出前都要你确认：</b>每条评论进待确认队列，你本人点通过才发，不确认就不发。</li>
+      </ul>
+    </div>
+    <div class="notfor">
+      <div class="notfor__head">
+        <h3>这几种情况，先别买</h3>
+        <span>not for you</span>
+      </div>
+      <ul class="notfor__list">
+        <li><i>✕</i><span>主要靠私信成交的——它只能生成私信话术文本供你复制，没有私信发送通道。</span></li>
+        <li><i>✕</i><span>想守着自己账号评论区、等客户来问再接住的——它的输入是他人 / 同行的公开评论区，没有自己评论区监控。</span></li>
+        <li><i>✕</i><span>要多账号矩阵、或多平台投放的——当前是单账号、只做抖音，没有多账号托管；要多开只能一台电脑买一个授权、逐台授权。</span></li>
+        <li><i>✕</i><span>只想知道能不能涨粉的——它不产流量、不做数据，只把已经在问价的人捞出来接住。</span></li>
+        <li><i>✕</i><span>要全自动、无人值守的——每条发出前都得你本人点确认，这是故意的。</span></li>
+        <li><i>✕</i><span>刚注册、还没发过内容、权重是零的号——先养到正常再上，别一上来就高强度互动。</span></li>
+        <li><i>✕</i><span>行业词过于宽泛的（“服务”“好物”“推荐”这类）——搜出来的片子对不上人，打分也会一直偏低。</span></li>
+      </ul>
+    </div>
+    <div class="who-cta">
+      <a class="btn btn--primary" href="#pricing">对上了，看价格 →</a>
+      <p><span class="p-num">单机买断 ¥<span class="js-price" data-p="SINGLE">298</span>，一台电脑一码，买断永久可用；想让人带着上手，选陪跑版 ¥<span class="js-price" data-p="COACH">498</span>。</span><span class="p-alt">单机买断，一台电脑一码，永久可用，价格详询微信。</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 痛点 ============ -->
+<section class="sec sec--paper" id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">where customers leak</span>
+      <h2 class="h2">评论区的客户，多数死在“看见了但没回”</h2>
+      <p class="lead">不是你产品不行，也不是流量不够。是咨询来的那一刻，你没在场、没话说、也没记下来。</p>
+    </div>
+    <div class="grid grid-4" style="margin-top:34px">
+      <article class="card pain">
+        <div class="pain__num">01 / 漏看</div>
+        <h3>刷得太快，翻不回去</h3>
+        <p>几十个视频同时在跑，评论一分钟滚十几条。等你想起回头翻，那条问价的已经被同行的回复顶上去了。</p>
+      </article>
+      <article class="card pain">
+        <div class="pain__num">02 / 回错</div>
+        <h3>没话术，说错价格</h3>
+        <p>价格、库存、发货时效每次凭记忆写。说错一句，要么自己亏钱，要么客户当场就不信你了。</p>
+      </article>
+      <article class="card pain">
+        <div class="pain__num">03 / 没台账</div>
+        <h3>谁问过，全忘了</h3>
+        <p>同一个人问了三次，你当新客重新报一遍价；说过“考虑一下”的那批，再没被跟进过。</p>
+      </article>
+      <article class="card pain">
+        <div class="pain__num">04 / 没选题</div>
+        <h3>不知道下条发什么</h3>
+        <p>评论区里最高频的问题就是最好的选题，但你没统计过，内容一直在踩空。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. 立场 ============ -->
+<section class="sec sec--white">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">what it is not</span>
+      <h2 class="h2">它不替你刷评论，它帮你接住人</h2>
+      <p class="lead">这个工具只做一件事：把值得回的评论挑出来、把话说对、把人记下来。发不发、怎么发，由你本人决定。</p>
+    </div>
+    <div class="stance">
+      <div class="sitem">
+        <div class="sitem__tick">✓</div>
+        <div>
+          <h3>关键词命中才提醒</h3>
+          <p>不是把所有评论都推给你。只有命中你设的关键词（多少钱、怎么买、还有货、在哪里）的评论才进队列，其余一律不打扰。</p>
+        </div>
+      </div>
+      <div class="sitem">
+        <div class="sitem__tick">✓</div>
+        <div>
+          <h3>话术模板不写错</h3>
+          <p>价格、活动、地址这些固定信息做成模板，变量占位填一次，弹出来就是写好的句子，不靠现场发挥。</p>
+        </div>
+      </div>
+      <div class="sitem">
+        <div class="sitem__tick">✓</div>
+        <div>
+          <h3>线索台账不丢客</h3>
+          <p>每条进过队列的评论都会留记录。同一视频 + 同一用户的记录合并累计，谁问过几次、问到哪一步，一眼看得见。</p>
+        </div>
+      </div>
+      <div class="sitem">
+        <div class="sitem__tick">✓</div>
+        <div>
+          <h3>出厂保守默认不越线</h3>
+          <p>默认单个视频下最多 1 条、每批最多 6 条、跳过作者本人，而且发送前必须你本人确认——每一次。这些默认值就是防止把号玩坏。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 能力 ============ -->
+<section class="sec sec--paper" id="feature">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">what's inside</span>
+      <h2 class="h2">七件事，界面里都有</h2>
+      <p class="lead">下面每一条都能在客户端里点开看到，参数就是出厂默认值，没有隐藏功能。</p>
+    </div>
+    <div class="grid grid-3" style="margin-top:34px">
+
+      <article class="card fcard">
+        <div class="fcard__icon">队</div>
+        <h3>待确认队列</h3>
+        <p>命中关键词的评论进队，按时间排好。队列到上限（600 条）后再来新的，会<b>挤掉最旧的那一条</b>——不会停止接收，也不会把你埋掉；来不及确认的，到点自己跳过。</p>
+        <div class="fcard__param">队列上限 <b>600</b> 条 · 单条确认时限 <b>180 秒</b></div>
+      </article>
+
+      <article class="card fcard">
+        <div class="fcard__icon">话</div>
+        <h3>话术模板</h3>
+        <p>按场景建模板：问价、问货、问地址、问售后。变量占位填一次，弹出来的就是完整句子，改一句就能发。</p>
+        <div class="fcard__param">支持变量占位 · 按关键词场景匹配</div>
+      </article>
+
+      <article class="card fcard">
+        <div class="fcard__icon">词</div>
+        <h3>规则组</h3>
+        <p>以视频为单位盯评论，只看命中你规则组里关键词的那几条。想放宽就加词，想收紧就删词，改完立即生效。</p>
+        <div class="fcard__param">按视频配置 · 单次搜索最多 <b>6</b> 个词（硬上限）</div>
+      </article>
+
+      <article class="card fcard">
+        <div class="fcard__icon">账</div>
+        <h3>线索台账</h3>
+        <p>进过队列的人都记下来：昵称、原评论、回过的内容、次数。同一视频的同一用户只算一条，累计不重复。</p>
+        <div class="fcard__param">台账上限 <b>3000</b> 条 · 同视频 + 同用户自动合并</div>
+      </article>
+
+      <article class="card fcard">
+        <div class="fcard__icon">题</div>
+        <h3>高频统计</h3>
+        <p>把问得最多的问题排出来，直接当下一批选题。评论里反复出现的疑问，本来就是最好的内容方向。</p>
+        <div class="fcard__param">默认统计 <b>10</b> 类主题 · 每类取前 <b>20</b> 个词</div>
+      </article>
+
+      <article class="card fcard">
+        <div class="fcard__icon">限</div>
+        <h3>发送设置</h3>
+        <p>每条视频最多回几条、每批最多回几条、要不要跳过作者本人——都在「发送设置」里，随时能调。<span style="color:var(--warn);font-weight:700">默认是逐条确认：每条都要你本人点通过才发。界面里另有一个默认关闭的「直接发送模式」开关，只有你本人手动打开后才会按模板连续发出，我们不建议开。</span></p>
+        <div class="fcard__param">默认单视频 <b>1</b> 条 · 单批 <b>6</b> 条 · 跳过作者 <b>开</b></div>
+      </article>
+
+      <article class="card fcard">
+        <div class="fcard__icon">码</div>
+        <h3>一机一码授权</h3>
+        <p>绿色免安装，解压就能开。授权绑定这一台电脑，换机器需要重新授权；离线也能启动，不用一直守着网络。</p>
+        <div class="fcard__param">当前版本 <b><span class="js-version">v0.2.8</span></b> · 买断制 · 一台电脑一码</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 对比 ============ -->
+<section class="sec sec--white" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">why this one</span>
+      <h2 class="h2">和另外两类工具，差在哪</h2>
+      <p class="lead">同样是“帮你在评论区说话”，这三类东西的风险和用法完全不同，值得摆在一起看清楚。</p>
+    </div>
+
+    <div class="cmp-wrap" style="margin-top:32px">
+      <table class="cmp">
+        <caption class="visually-hidden">大鹏评论台与评论自动回复工具、群控云控软件的对比</caption>
+        <thead>
+          <tr>
+            <th scope="col">对比项</th>
+            <th scope="col">大鹏评论台</th>
+            <th scope="col">评论自动回复工具</th>
+            <th scope="col">群控 / 云控软件</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">回复由谁发出</th>
+            <td class="us" data-l="大鹏评论台"><strong>你本人确认后发出</strong>，每条都过一次你的眼睛</td>
+            <td data-l="自动回复工具">配置好就自己发，你往往事后才知道</td>
+            <td data-l="群控 / 云控">批量派发，一台机器管几十上百个号</td>
+          </tr>
+          <tr>
+            <th scope="row">数据放在哪</th>
+            <td class="us" data-l="大鹏评论台">只存本机硬盘，<strong>不上传云端</strong>，卸载即走</td>
+            <td data-l="自动回复工具">多数要求登录账号，数据在服务商服务器</td>
+            <td data-l="群控 / 云控">集中在云端后台，账号密码也交出去</td>
+          </tr>
+          <tr>
+            <th scope="row">运行环境</th>
+            <td class="us" data-l="大鹏评论台">Windows 10 / 11 64 位，用本机已装的 Chrome</td>
+            <td data-l="自动回复工具">网页后台或插件，依赖对方服务在线</td>
+            <td data-l="群控 / 云控">需要额外设备、模拟器或云手机</td>
+          </tr>
+          <tr>
+            <th scope="row">费用方式</th>
+            <td class="us" data-l="大鹏评论台"><strong>一次性买断，永久可用</strong>；不做订阅、不收年费（换机重装与可选的行业规则包另计）</td>
+            <td data-l="自动回复工具">按月按年订阅，停付就停用</td>
+            <td data-l="群控 / 云控">按号按设备收费，越用越贵</td>
+          </tr>
+          <tr>
+            <th scope="row">账号风险</th>
+            <td class="us" data-l="大鹏评论台">频次上限 + 人工确认，刻意把节奏压在人手范围</td>
+            <td data-l="自动回复工具">高频机械回复，容易被判定为异常行为</td>
+            <td data-l="群控 / 云控">属于平台明令打击的操作方式</td>
+          </tr>
+          <tr>
+            <th scope="row">适合谁</th>
+            <td class="us" data-l="大鹏评论台">自己一个人做号、做店、做咨询，想把咨询接住的人</td>
+            <td data-l="自动回复工具">只想挂机、不在意回复质量的场景</td>
+            <td data-l="群控 / 云控">矩阵号操盘团队（本文不推荐个人使用）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="cmp-note"><b>说清楚一点：</b>本工具不做批量自动评论，不做脚本挂机，不做群控多开，也不能替你规避平台的任何规则限制。它只是把你本来要一条条手打的话，变成“看一眼、点一下”就发出去；回复的节奏和条数，仍然受平台规则和你自己的设置约束。</p>
+  </div>
+</section>
+
+<!-- ============ 7. 测算器 ============ -->
+<section class="sec sec--paper" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">do the math</span>
+      <h2 class="h2">先算一笔，再决定要不要买</h2>
+      <p class="lead">下面三个数你自己填。算出来的只是你填的数字之间的算术关系，不是我们给你的收益承诺。</p>
+    </div>
+
+    <div class="calc" style="margin-top:32px">
+      <div class="calc__form">
+        <div class="field">
+          <div class="field__label"><span>每天评论区里的咨询</span><span class="field__val"><span id="vA">15</span> 条</span></div>
+          <input type="range" id="rA" min="1" max="100" step="1" value="15" aria-label="每天咨询条数">
+        </div>
+        <div class="field">
+          <div class="field__label"><span>你的客单价</span><span class="field__val"><span id="vB">268</span> 元</span></div>
+          <input type="range" id="rB" min="20" max="2000" step="2" value="268" aria-label="客单价">
+        </div>
+        <div class="field">
+          <div class="field__label"><span>其中你觉得被漏掉的比例</span><span class="field__val"><span id="vC">50</span> %</span></div>
+          <input type="range" id="rC" min="10" max="90" step="5" value="50" aria-label="漏接比例">
+        </div>
+      </div>
+
+      <div class="calc__out">
+        <div class="calc__row">
+          <div class="calc__label">按你的数字，一天大概漏掉的咨询</div>
+          <div class="calc__num" id="oA">7.5<span>条</span></div>
+        </div>
+        <div class="calc__row">
+          <div class="calc__label">一个月（按 30 天）漏掉的咨询</div>
+          <div class="calc__num" id="oB">225<span>条</span></div>
+        </div>
+        <div class="calc__row">
+          <div class="calc__label">如果全接住，对应的成交额</div>
+          <div class="calc__num" id="oC">60,300<span>元</span></div>
+        </div>
+        <div class="calc__row">
+          <div class="calc__label">买断价相当于这个数字的</div>
+          <div class="calc__num" id="oD">1/202</div>
+        </div>
+        <p class="calc__disc">口径说明：以上按“漏掉的咨询全部能成交”这一极端假设计算，用来衡量机会成本，不代表实际成交率、也不构成任何收益承诺。真实成交取决于产品、价格和你自己的接待质量。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. 流程 ============ -->
+<section class="sec sec--white" id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">how it runs</span>
+      <h2 class="h2">四步跑起来，装完大约十分钟</h2>
+      <p class="lead">不需要服务器，不需要配置代理，不需要把账号密码交给任何人。</p>
+    </div>
+    <div class="flow">
+      <div class="fstep">
+        <div class="fstep__n">01</div>
+        <h3>解压启动</h3>
+        <p>下载后解压到任意目录，双击运行。绿色免安装，不写注册表，卸载就是删文件夹。</p>
+      </div>
+      <div class="fstep">
+        <div class="fstep__n">02</div>
+        <h3>绑定授权</h3>
+        <p>首次启动读取本机机器码，配合授权码激活。一个授权码对应一台电脑，换机器要重新授权。</p>
+      </div>
+      <div class="fstep">
+        <div class="fstep__n">03</div>
+        <h3>填关键词与话术</h3>
+        <p>把要盯的视频和关键词填进去，再按问价、问货、问地址这几个场景写好话术模板。</p>
+      </div>
+      <div class="fstep">
+        <div class="fstep__n">04</div>
+        <h3>逐条确认发出</h3>
+        <p>命中评论进队列，你打开弹窗看一眼，需要就改一句，点确认才发出去。不确认就到点跳过。</p>
+      </div>
+    </div>
+
+    <div class="prereq" style="margin-top:34px">
+      <div class="prereq__head">
+        <h3>装好之后，活儿都在「流程」页里</h3>
+        <span>pipeline</span>
+      </div>
+      <p class="prereq__lead">客户端左侧「工具台」是五个看板（待确认队列、线索台账、高频统计、话术模板、发送设置）；真正一单活从头走到尾的，是「流程」页。</p>
+      <ul class="prereq__list">
+        <li><b>① 跑前检查：</b>环境、Chrome、登录状态、授权、话术模板，缺哪项就提示哪项，红项没解决不让你往下跑。</li>
+        <li><b>② 选片打标：</b>填行业词（单次搜索最多 6 个词）搜同类与同行的公开视频，按问价意图给片子打分，筛出值得盯的。</li>
+        <li><b>③ 生成话术：</b>用评论里的原话配规则组与话术模板，同一句可以有多个说法。</li>
+        <li><b>④ 跑任务：</b>开始抓评论、进待确认队列，你逐条点确认发出。</li>
+        <li><b>⑤ 看结果：</b>这一轮抓到多少、出了多少条线索、哪些进了台账，页面上直接看，产物路径也能复制出来。</li>
+      </ul>
+      <p class="prereq__lead" style="margin-top:14px"><b>一键跑完：</b>行业词、话术、频次设一次，以后在「流程」页点<b>一键跑完</b>，选片 → 打分 → 抓评论 → 出名单一路跑到底，不用再一项一项点；名单出来仍然是你本人确认再发。「获客」页只是面板入口，用来看总览和开关，具体跑流程都在「流程」页。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. 价格 ============ -->
+<section class="sec sec--paper" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">pricing</span>
+      <h2 class="h2">一次买断，别的地方不再收你钱</h2>
+      <p class="lead">价格是明码的，包含什么、不包含什么，下面都写清楚。付款前请先读完风险提示。</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="pmain">
+        <span class="pmain__tag">主推 · 单机版</span>
+        <h3>大鹏评论台 · 单机买断</h3>
+        <div class="pmain__price">
+          <span class="big p-num">¥<span class="js-price" data-p="SINGLE">298</span></span>
+          <span class="unit p-num">一台电脑 · 买断永久可用</span>
+          <span class="p-alt" style="font-size:22px;font-weight:900">价格请咨询微信</span>
+        </div>
+        <p class="pmain__old p-num">含首年 <b style="color:#fff">1 次免费换绑</b>（换电脑、重装系统导致的机器码变化都算）</p>
+        <ul>
+          <li><i>·</i>完整功能：待确认队列、话术模板、规则组、线索台账、高频统计、发送设置</li>
+          <li><i>·</i>一机一码：一台电脑一个授权码，授权不限制使用时长</li>
+          <li><i>·</i>买断后不收年费、不做订阅，不会因为没续费而停用</li>
+          <li><i>·</i>含一次远程安装协助（工作日，预约后安排）</li>
+          <li><i>·</i>首年 1 次免费换绑用掉后，换机重装 <span class="p-num">¥<span class="js-price" data-p="REBIND">69</span></span> / 次</li>
+        </ul>
+        <button class="btn btn--light js-pay" type="button" style="width:100%;justify-content:center">我已付款，获取授权</button>
+        <p class="pmain__hint">付款方式与联系方式在下方「付款与交付」区块</p>
+      </div>
+
+      <div class="psub">
+        <div class="psub__card">
+          <h3>陪跑版</h3>
+          <div class="psub__price p-num">¥<span class="js-price" data-p="COACH">498</span></div>
+          <div class="psub__price p-alt">详询微信</div>
+          <p>单机版<b>全部功能</b>，加一次首次上手陪跑：远控或语音带着你走——规则组与话术怎么配、片单怎么选、开跑前一起验收，跑通第一轮再结束。</p>
+          <p style="margin-top:8px;font-size:12.5px;color:var(--muted)">适合不想自己摸索配置的人；自己能看懂界面，买单机版就够。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="addons">
+      <div class="addon">
+        <h4>换机重装</h4>
+        <p><span class="price p-num">¥<span class="js-price" data-p="REBIND">69</span></span> / 次。换电脑、重装系统、换硬盘导致机器码变化时，重新绑定一次收一次。<b>首年含 1 次免费</b>，用掉之后按次收。</p>
+      </div>
+      <div class="addon">
+        <h4>行业规则包</h4>
+        <p><span class="price p-num">¥<span class="js-price" data-p="PACK">99</span></span> / 套。按行业整理好的关键词与规则组、场景话术，导入就能跑，省去从零配词配话术的时间。</p>
+      </div>
+      <div class="addon">
+        <h4>不另外收的</h4>
+        <p>没有年费、没有订阅、没有按条计费。软件装在你自己的电脑上，数据也在本地，不用了把文件夹删掉就行。</p>
+      </div>
+    </div>
+
+    <div class="risk">
+      <h4>买之前请务必看清</h4>
+      <p>① 这是本地软件，需要一台 Windows 10 / 11 64 位电脑，并且本机装有 Chrome 浏览器，缺一不可。<br>
+      ② 退款口径先看这里：<b>未激活（还没拿到、没用上授权码）7 天内可申请全额退款；授权码一旦激活即视为交付完成，激活后不退</b>。拿不准就先别付，加微信问清楚再下单。<br>
+      ③ 本工具不承诺涨粉、播放、成交等任何经营结果，效果取决于你的产品、内容和执行。<br>
+      ④ 平台规则随时可能调整，工具只按你设定的关键词和模板辅助你处理评论，是否发送、发多少由你本人决定并承担责任。<br>
+      ⑤ 一机一码，授权与这台电脑的硬件绑定；换电脑、重装系统后需要重新绑定，首年含 1 次免费换绑，之后 69 元 / 次。</p>
+    </div>
+
+    <div class="pay-block">
+      <img class="pay-qr js-payqr" alt="付款二维码" src="" style="display:none">
+      <div class="pay-qr-ph js-payqr-ph">收款二维码<br>待替换</div>
+      <div class="pay-block__txt">
+        <h4>付款与交付</h4>
+        <p>微信扫码直接付款（手机长按二维码也能识别），付款后加微信 <span class="wx-inline js-wx-inline">m887758</span> 发付款截图与机器码，当天发安装包与授权文件。</p>
+        <p style="margin-top:8px;font-size:12.5px;color:var(--muted-2)"><b>退款口径：</b>未激活（没拿到、没用上授权码）7 天内可全额退款；授权码激活即视为交付完成，<b>激活后不退</b>。<br>拿不准先别付，加微信问清楚再下单；如需开票、对公付款或先看功能演示，请在加微信时一并说明。</p>
+        <p class="pay-remark">付款备注填这个订单号，对账最快：<b class="js-og-remark">— — —</b>（在下方「下单信息生成器」里生成）</p>
+      </div>
+    </div>
+
+    <div class="order-gen" id="orderGen">
+      <div class="order-gen__head">
+        <h4>下单信息生成器<span class="order-gen__tag">自己填，不用等客服</span></h4>
+        <p>选版本、填机器码（可先空着），生成一个订单号，点按钮把整段信息复制发微信。付款备注里填同一个订单号，客服核款和发授权码最快。</p>
+      </div>
+
+      <div class="order-gen__body">
+        <div class="order-gen__col">
+          <div class="og-label">1. 选择版本</div>
+          <div class="og-seg" role="radiogroup" aria-label="选择版本">
+            <button class="og-opt is-on" type="button" role="radio" aria-checked="true" data-key="SINGLE" data-name="单机买断版"><span>单机买断</span><b><span class="p-num">¥<span class="js-price" data-p="SINGLE">298</span></span><span class="p-alt">详询微信</span></b></button>
+            <button class="og-opt" type="button" role="radio" aria-checked="false" data-key="COACH" data-name="陪跑版（单机版 + 首次上手陪跑）"><span>陪跑版</span><b><span class="p-num">¥<span class="js-price" data-p="COACH">498</span></span><span class="p-alt">详询微信</span></b></button>
+            <button class="og-opt" type="button" role="radio" aria-checked="false" data-key="PACK" data-name="行业规则包（每套）"><span>行业规则包</span><b><span class="p-num">¥<span class="js-price" data-p="PACK">99</span></span><span class="p-alt">详询微信</span></b></button>
+            <button class="og-opt" type="button" role="radio" aria-checked="false" data-key="REBIND" data-name="换机重装（每次）"><span>换机重装</span><b><span class="p-num">¥<span class="js-price" data-p="REBIND">69</span></span><span class="p-alt">详询微信</span></b></button>
+          </div>
+
+          <div class="og-label" style="margin-top:16px">2. 机器码（可以先空着）</div>
+          <input class="og-input js-mcode" id="ogMachine" type="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="例：9F2C-7A31-4D8E-B605；没装软件时留空即可">
+          <details class="og-help">
+            <summary>机器码在哪看</summary>
+            <div>装好软件后，打开客户端在授权窗口里会显示本机机器码（一串字母数字），整段复制粘到这里即可；还没装就先空着，付款后连着付款截图一起发微信，客服按实际情况处理。一机一码、与硬件绑定，换电脑或重装系统后机器码会变。</div>
+          </details>
+        </div>
+
+        <div class="order-gen__col">
+          <div class="og-label">3. 订单号与下单信息</div>
+          <div class="og-idrow">
+            <code class="og-id js-oid" id="ogOrderId">生成中…</code>
+            <button class="og-refresh" type="button" id="ogRefresh">换一个订单号</button>
+          </div>
+          <pre class="og-out js-og-out" id="ogOut"></pre>
+          <div class="og-actions">
+            <button class="btn btn--primary" type="button" id="ogCopy">复制整段下单信息</button>
+            <button class="btn btn--dark" type="button" id="ogCopyId">只复制订单号</button>
+          </div>
+          <p class="og-remark">付款备注请填：<b class="js-og-remark">生成中…</b>（转账、红包、扫码都建议带上，方便客服对上人）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. FAQ ============ -->
+<section class="sec sec--white" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">questions</span>
+      <h2 class="h2">买之前最常问的九个问题</h2>
+      <p class="lead">答得直接一点，不合适就别买。</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary>它是自动回复软件吗？会不会自己把评论发出去？</summary>
+        <div class="answer"><b>不是。</b>默认是逐条确认：每条评论都要你本人点通过才发——没有“无人值守”模式，也不会替你批量评论。命中关键词的评论进到待确认队列，弹窗里给出按模板写好的句子，你点确认它才发；<b>180 秒</b>没处理就自己跳过、不会发送。界面里另有一个<b>默认关闭</b>的「直接发送模式」开关，打开后才会按模板连续发出，风险由开启的人承担，我们不建议开。</div>
+      </details>
+
+      <details class="faq">
+        <summary>为什么一定要装 Chrome？</summary>
+        <div class="answer">它借用你本机已安装的 Chrome 来承载页面操作，所以本机必须装有 Chrome 且能正常打开。<b>Edge、360、QQ 浏览器都不行</b>，也不需要你登录任何第三方账号。</div>
+      </details>
+
+      <details class="faq">
+        <summary>我的数据会不会被上传？</summary>
+        <div class="answer">不会。评论、话术、线索台账全部保存在这台电脑本地，<b>不上传云端</b>，也不经过我们的服务器。卸载时删掉程序目录即可，需要留档请自行备份目录内的数据文件。</div>
+      </details>
+
+      <details class="faq">
+        <summary>换电脑了怎么办？</summary>
+        <div class="answer">授权是一机一码，跟这台电脑的硬件绑定。<b>首年含 1 次免费换绑</b>：换电脑、重装系统、换硬盘导致机器码变化，第一次免费重新绑定；用掉之后按 <b>69 元 / 次</b>收，加微信说明情况即可。没有“一个授权装多台”的做法，一台电脑一个授权码，要多开就逐台买、逐台授权。</div>
+      </details>
+
+      <details class="faq">
+        <summary>会不会把账号玩坏？</summary>
+        <div class="answer">我们刻意把默认值压得很保守：单个视频下默认最多 <b>1</b> 条回复、每批最多 <b>6</b> 条、默认跳过作者本人——就是为了让节奏处在人手范围。但要说清楚：<span class="flag">平台规则与风控由平台决定，本工具不承诺账号绝对安全，也不提供任何规避平台规则的功能。</span>发送与否、发多少，由你本人判断并承担责任。</div>
+      </details>
+
+      <details class="faq">
+        <summary>买断之后还要再交钱吗？有没有年费？</summary>
+        <div class="answer">没有年费，也不做订阅制。单机版 <b>298 元一次性买断</b>，付完就能一直用，不会因为没续费而停用。另算的只有两件：<b>换机重装</b>（首年含 1 次免费，之后 69 元 / 次）和可选的<b>行业规则包</b>（99 元 / 套，不买就自己配词配话术）。将来若有与本工具无关的全新独立产品，会单独说明，不会从这里默认扣费。</div>
+      </details>
+
+      <details class="faq">
+        <summary>能退款吗？</summary>
+        <div class="answer"><b>分两种：未激活可退，已激活不退。</b>付款后还没拿到、还没用上授权码的，<b>7 天内</b>可以申请全额退款；授权码一旦激活，视为交付完成，软件类虚拟商品<b>不再支持退款</b>。所以付款前请把这四件事确认掉：①电脑是 Win10/11 64 位；②已装 Chrome；③上面这些功能确实是你要的；④确实愿意逐条确认、按自己的节奏发。不确定就先加微信问，别急着付款。</div>
+      </details>
+
+      <details class="faq">
+        <summary>陪跑版和单机版差在哪？</summary>
+        <div class="answer">功能完全一样：待确认队列、话术模板、规则组、线索台账、高频统计、发送设置，单机版全都有。差别只在<b>第一次上手要不要人带</b>——陪跑版 <span class="p-num">498</span> 元，在单机版基础上加一次远控或语音带跑：规则组与话术帮你配好、片单一起选、开跑前一起验收，跑通第一轮再结束。客户端是单账号口径，聊的是同一个抖音账号里的事，不涉及多账号托管。</div>
+      </details>
+
+      <details class="faq">
+        <summary>陪跑版具体做什么，值不值 498？</summary>
+        <div class="answer">远程连你的电脑（或语音带着你操作）：程序装好、授权激活、关键词与规则组按你的行业配好、话术模板填好，再陪你跑通第一轮——搜片 → 打分 → 抓评论 → 出名单 → 确认发出，每一步看着你走一遍。价 <span class="p-num">¥<span class="js-price" data-p="COACH">498</span></span>，已含单机版全部功能。适合不想自己摸索配置的人；自己能看懂界面，这部分可以省掉。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand"><span class="logo__mark">鹏</span>大鹏评论台</div>
+        <p class="footer__desc">本地运行的抖音评论处理客户端，单账号、只做抖音。按行业词找到同类与同行的公开视频，把评论区里问价、问地址、问有没有货的人收进队列，配好话术，由你本人逐条确认后回复，并把线索记进台账。</p>
+      </div>
+      <div class="footer__links">
+        <a href="#what">是什么</a>
+        <a href="#feature">能力</a>
+        <a href="#compare">对比</a>
+        <a href="#calc">算一笔</a>
+        <a href="#flow">流程</a>
+        <a href="#pricing">价格</a>
+        <a href="#faq">问答</a>
+      </div>
+    </div>
+    <p class="footer__disc">
+      免责声明：本工具为本地评论处理辅助软件，与抖音及其关联公司<b>无任何隶属、代理或合作关系</b>；“抖音”等名称仅用于说明使用场景。本工具不提供涨粉、播放量、成交额等任何效果承诺，实际经营结果取决于你的产品、内容与执行情况。请遵守平台规则与相关法律法规，自行判断并承担发布内容的责任。<br>
+      软件按“现状”提供，价格、功能与默认参数以本文及客户端内说明为准；如有调整，以最新说明为准。
+    </p>
+    <div class="footer__meta">
+      <span>版本 <span class="js-version">v0.2.8</span> · 一机一码 · 一次性买断</span>
+      <span>© <span id="y">2026</span> 大鹏评论台</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 付款后弹窗 ============ -->
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="modal__card">
+    <button class="modal__close" type="button" data-close aria-label="关闭">×</button>
+    <h3 id="payTitle">加微信，发你授权码</h3>
+    <p class="modal__sub">付款后把截图发过来，核对版本即发安装包与授权码。工作日通常当天回复。</p>
+    <div class="wx-box">
+      <span class="wx-id js-wx" id="wxId">m887758</span>
+      <button class="btn-copy" type="button" id="copyWx">复制</button>
+    </div>
+    <div class="modal__tips">
+      <b>加好友时请备注：</b>「评论台 + 你买的版本」，方便优先处理。<br>
+      <b>如果搜不到：</b>把这段话截图发给你付款时的联系人，或留下你的微信号，我们加你。
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var C = window.CONFIG || {};
+  var PRICE = C.PRICE || {};
+
+  /* ---------- 1. 价格注入 ---------- */
+  /* 只认 SINGLE / COACH / REBIND / PACK 四个键；取不到值一律按「详询微信」展示，页面不允许出现 undefined */
+  function priceOf(key) {
+    var v = PRICE[key];
+    return (typeof v === 'number') ? v : null;
+  }
+  var priceEls = document.querySelectorAll('.js-price');
+  for (var i = 0; i < priceEls.length; i++) {
+    var el = priceEls[i];
+    var p = priceOf(el.getAttribute('data-p'));
+    if (p !== null) el.textContent = p.toLocaleString('en-US');
+  }
+
+  /* ---------- 2. 价格开关 ---------- */
+  if (C.SHOW_PRICE === false) document.documentElement.classList.add('no-price');
+
+  /* ---------- 3. 版本号 ---------- */
+  if (C.VERSION) {
+    var verEls = document.querySelectorAll('.js-version');
+    for (var j = 0; j < verEls.length; j++) verEls[j].textContent = C.VERSION;
+  }
+
+  /* ---------- 4. 微信号 ---------- */
+  var WX = C.WECHAT || '';
+  var wxEls = document.querySelectorAll('.js-wx');
+  for (var k = 0; k < wxEls.length; k++) wxEls[k].textContent = WX || '请填入微信号';
+  var wxInline = document.querySelectorAll('.js-wx-inline');
+  for (var k2 = 0; k2 < wxInline.length; k2++) wxInline[k2].textContent = WX || '请填入微信号';
+
+  /* ---------- 5. 收款码 ---------- */
+  if (C.PAY_QR) {
+    var qr = document.querySelector('.js-payqr');
+    var ph = document.querySelector('.js-payqr-ph');
+    if (qr) { qr.src = C.PAY_QR; qr.style.display = 'block'; qr.onerror = function () { this.style.display = 'none'; if (ph) { ph.style.display = 'grid'; ph.innerHTML = '收款码加载失败<br>请加微信索取'; } }; }
+    if (ph) ph.style.display = 'none';
+  }
+
+  /* ---------- 6. 弹窗 ---------- */
+  var modal = document.getElementById('payModal');
+  var toastEl = document.getElementById('toast');
+  function openModal() { if (modal) { modal.classList.add('is-open'); document.body.style.overflow = 'hidden'; } }
+  function closeModal() { if (modal) { modal.classList.remove('is-open'); document.body.style.overflow = ''; } }
+  var payBtns = document.querySelectorAll('.js-pay');
+  for (var m = 0; m < payBtns.length; m++) payBtns[m].addEventListener('click', openModal);
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || e.target.hasAttribute('data-close')) closeModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  /* ---------- 7. 复制微信号 ---------- */
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(function () { toastEl.classList.remove('is-show'); }, 1800);
+  }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).then(function () { toast('微信号已复制'); }, function () { fallbackCopy(t); });
+    }
+    fallbackCopy(t);
+  }
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('微信号已复制'); } catch (e) { toast('请手动长按复制：' + t); }
+    document.body.removeChild(ta);
+  }
+  var copyBtn = document.getElementById('copyWx');
+  if (copyBtn) copyBtn.addEventListener('click', function () { copyText(WX || ''); });
+
+  /* ---------- 8. 队列倒计时演示 ---------- */
+  var counters = document.querySelectorAll('.js-count');
+  for (var n = 0; n < counters.length; n++) {
+    (function (node) {
+      var left = parseInt(node.getAttribute('data-sec'), 10) || 120;
+      setInterval(function () {
+        left = left <= 1 ? 180 : left - 1;
+        node.textContent = left;
+      }, 1000);
+    })(counters[n]);
+  }
+
+  /* ---------- 9. 测算器 ---------- */
+  var rA = document.getElementById('rA'), rB = document.getElementById('rB'), rC = document.getElementById('rC');
+  function fmt(n) { return n.toLocaleString('en-US'); }
+  function calc() {
+    if (!rA || !rB || !rC) return;
+    var a = +rA.value, b = +rB.value, c = +rC.value / 100;
+    var perDay = a * c;
+    var perMonth = Math.round(perDay * 30);
+    var money = Math.round(perMonth * b);
+    var price = priceOf('SINGLE') || 298;
+    document.getElementById('vA').textContent = a;
+    document.getElementById('vB').textContent = fmt(b);
+    document.getElementById('vC').textContent = rC.value;
+    document.getElementById('oA').innerHTML = (Math.round(perDay * 10) / 10) + '<span>条</span>';
+    document.getElementById('oB').innerHTML = fmt(perMonth) + '<span>条</span>';
+    document.getElementById('oC').innerHTML = fmt(money) + '<span>元</span>';
+    var ratio = money > 0 ? Math.max(1, Math.round(money / price)) : 0;
+    document.getElementById('oD').innerHTML = ratio ? ('1/' + fmt(ratio)) : '—';
+  }
+  [rA, rB, rC].forEach(function (r) { if (r) r.addEventListener('input', calc); });
+  calc();
+
+  /* ---------- 10. 下单信息生成器 ---------- */
+  var ogBox = document.getElementById('orderGen');
+  if (ogBox) {
+    var ogOpts = ogBox.querySelectorAll('.og-opt');
+    var ogInput = document.getElementById('ogMachine');
+    var ogIdEl = document.getElementById('ogOrderId');
+    var ogOutEl = document.getElementById('ogOut');
+    var ogCopyBtn = document.getElementById('ogCopy');
+    var ogCopyIdBtn = document.getElementById('ogCopyId');
+    var ogRefreshBtn = document.getElementById('ogRefresh');
+    var ogRemarks = document.querySelectorAll('.js-og-remark');
+    var ogCurKey = 'SINGLE', ogCurName = '单机买断版', ogId = '';
+    var OG_AB = '0123456789ABCDEFGHJKMNPQRS';
+
+    function ogPad(n) { return (n < 10 ? '0' : '') + n; }
+    /* FNV-1a 32 位哈希（用 Math.imul 保证低位不丢精度） */
+    function ogHash(str) {
+      var h = 2166136261;
+      for (var i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+    /* 4 位短校验码：由版本+时间+随机种子哈希得到，隐藏序号、便于口头核对 */
+    function ogShortCode(seed) {
+      var h = ogHash(seed), out = '';
+      for (var i = 0; i < 4; i++) {
+        out += OG_AB.charAt(h % OG_AB.length);
+        h = (h / OG_AB.length) | 0;
+      }
+      return out;
+    }
+    /* 订单号：DP + 年月日-时分 + 4 位校验码，例 DP261124-1530-K7M2 */
+    function ogNewId() {
+      var d = new Date();
+      var stamp = ogPad(d.getFullYear() % 100) + ogPad(d.getMonth() + 1) + ogPad(d.getDate()) + '-' + ogPad(d.getHours()) + ogPad(d.getMinutes());
+      var id = '', n = 0;
+      do {
+        id = 'DP' + stamp + '-' + ogShortCode(ogCurKey + '|' + d.getTime() + '|' + Math.random() + '|' + (n++));
+      } while (id === ogId && n < 8);
+      return id;
+    }
+    function ogMachine() {
+      return ogInput ? ogInput.value.replace(/[^0-9A-Za-z\-]/g, '').toUpperCase() : '';
+    }
+    function ogAmountText() {
+      var p = priceOf(ogCurKey);
+      if (C.SHOW_PRICE === false || p === null) return '详询微信（以客服确认为准）';
+      return p + ' 元';
+    }
+    function ogText() {
+      var d = new Date();
+      var mc = ogMachine();
+      return [
+        '【大鹏评论台 · 下单信息】',
+        '订单号：' + ogId,
+        '版本：' + ogCurName,
+        '金额：' + ogAmountText(),
+        '机器码：' + (mc || '暂未提供（付款后补）'),
+        '生成时间：' + d.getFullYear() + '-' + ogPad(d.getMonth() + 1) + '-' + ogPad(d.getDate()) + ' ' + ogPad(d.getHours()) + ':' + ogPad(d.getMinutes()),
+        '付款备注请填：' + ogId,
+        '微信号：' + (WX || '见本页付款区')
+      ].join('\n');
+    }
+    function ogPaint(needNew) {
+      if (needNew || !ogId) ogId = ogNewId();
+      if (ogIdEl) ogIdEl.textContent = ogId;
+      if (ogOutEl) ogOutEl.textContent = ogText();
+      for (var i = 0; i < ogRemarks.length; i++) ogRemarks[i].textContent = ogId;
+    }
+    function ogSelect(key, name) {
+      ogCurKey = key || 'SINGLE';
+      ogCurName = name || '单机买断版';
+      for (var i = 0; i < ogOpts.length; i++) {
+        var on = ogOpts[i].getAttribute('data-key') === ogCurKey;
+        if (on) ogOpts[i].classList.add('is-on'); else ogOpts[i].classList.remove('is-on');
+        ogOpts[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      }
+      ogPaint(true);
+    }
+    for (var ogi = 0; ogi < ogOpts.length; ogi++) {
+      ogOpts[ogi].addEventListener('click', function () {
+        ogSelect(this.getAttribute('data-key'), this.getAttribute('data-name'));
+      });
+    }
+    if (ogInput) ogInput.addEventListener('input', function () { ogPaint(false); });
+    if (ogRefreshBtn) ogRefreshBtn.addEventListener('click', function () { ogPaint(true); toast('订单号已更新'); });
+    function ogDoCopy(t, msg) {
+      function done() { toast(msg); }
+      function fail() {
+        var ta = document.createElement('textarea');
+        ta.value = t;
+        ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        toast(ok ? msg : '复制失败，请手动选中复制');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, fail);
+      } else { fail(); }
+    }
+    if (ogCopyBtn) ogCopyBtn.addEventListener('click', function () { ogDoCopy(ogText(), '下单信息已复制，发微信即可'); });
+    if (ogCopyIdBtn) ogCopyIdBtn.addEventListener('click', function () { ogDoCopy(ogId, '订单号已复制'); });
+    ogPaint(true);
+  }
+
+  /* ---------- 11. 年份 ---------- */
+  var yEl = document.getElementById('y');
+  if (yEl) yEl.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
