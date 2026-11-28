@@ -22,6 +22,10 @@ var CONFIG = {
      留空 '' = 不显示收款码区块（自动隐藏，用 CSS 占位块） */
   PAY_QR: 'pay-qr.jpg',
 
+  /* 客服微信二维码图片地址：放在本文件同级目录，与 WECHAT 微信号是同一个人
+     留空 '' = 不显示二维码图，只显示微信号文字 */
+  WX_QR: 'wx-qr.png',
+
   /* 产品版本号：显示在页脚 */
   VERSION: 'v0.2.8',
 
@@ -314,6 +318,13 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .pay-qr{width:168px;height:168px;border-radius:14px;border:1px solid var(--line);background:#fff;object-fit:contain;flex:0 0 auto}
 .pay-qr-ph{width:132px;height:132px;border-radius:14px;border:1px dashed #C6D5E6;background:#F7FAFE;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--muted-2);padding:10px;flex:0 0 auto;line-height:1.5}
 .pay-block__txt{flex:1 1 240px;min-width:0}
+.wxqr{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}
+.wxqr__img{width:150px;height:150px;border-radius:14px;border:1px solid var(--line);background:#fff;object-fit:contain;padding:6px;display:block}
+.wxqr__cap{font-size:12px;color:var(--muted-2);text-align:center;line-height:1.55}
+.wxqr__cap b{color:var(--navy)}
+.modal__qr{margin:14px auto 0;text-align:center}
+.modal__qr img{width:176px;height:176px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:6px;object-fit:contain}
+.modal__qr div{margin-top:6px;font-size:12px;color:var(--muted-2)}
 .pay-block__txt h4{font-size:15px;margin-bottom:6px}
 .pay-block__txt p{font-size:13.5px;color:var(--muted);line-height:1.7}
 .pay-block__txt .wx-inline{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;color:var(--navy);word-break:break-all}
@@ -400,6 +411,7 @@ section[id],div[id]{scroll-margin-top:82px}
   .modal__card{padding:26px 20px}
   .pay-block{gap:18px;padding:20px}
   .pay-qr{width:148px;height:148px}
+  .wxqr__img{width:132px;height:132px}
   .pay-qr-ph{width:108px;height:108px}
   /* 表格转卡片 */
   table.cmp thead{display:none}
@@ -1010,6 +1022,10 @@ section[id],div[id]{scroll-margin-top:82px}
         <p style="margin-top:8px;font-size:12.5px;color:var(--muted-2)"><b>退款口径：</b>未激活（没拿到、没用上授权码）7 天内可全额退款；授权码激活即视为交付完成，<b>激活后不退</b>。<br>拿不准先别付，加微信问清楚再下单；如需开票、对公付款或先看功能演示，请在加微信时一并说明。</p>
         <p class="pay-remark">付款备注填这个订单号，对账最快：<b class="js-og-remark">— — —</b>（在下方「下单信息生成器」里生成）</p>
       </div>
+      <div class="wxqr js-wxqr-wrap">
+        <img class="wxqr__img js-wxqr" alt="客服微信二维码" src="wx-qr.png" width="150" height="150" loading="lazy">
+        <div class="wxqr__cap">客服微信<br><b>扫码加好友</b></div>
+      </div>
     </div>
 
     <div class="order-gen" id="orderGen">
@@ -1152,6 +1168,10 @@ section[id],div[id]{scroll-margin-top:82px}
       <span class="wx-id js-wx" id="wxId">m887758</span>
       <button class="btn-copy" type="button" id="copyWx">复制</button>
     </div>
+    <div class="modal__qr js-wxqr-wrap">
+      <img class="js-wxqr" alt="客服微信二维码" src="wx-qr.png" width="176" height="176" loading="lazy">
+      <div>手机长按识别 / 微信扫一扫，直接加客服</div>
+    </div>
     <div class="modal__tips">
       <b>加好友时请备注：</b>「评论台 + 你买的版本」，方便优先处理。<br>
       <b>如果搜不到：</b>把这段话截图发给你付款时的联系人，或留下你的微信号，我们加你。
@@ -1200,6 +1220,18 @@ section[id],div[id]{scroll-margin-top:82px}
     var ph = document.querySelector('.js-payqr-ph');
     if (qr) { qr.src = C.PAY_QR; qr.style.display = 'block'; qr.onerror = function () { this.style.display = 'none'; if (ph) { ph.style.display = 'grid'; ph.innerHTML = '收款码加载失败<br>请加微信索取'; } }; }
     if (ph) ph.style.display = 'none';
+  }
+
+  /* ---------- 5.5 客服微信二维码 ---------- */
+  var wxQrWraps = document.querySelectorAll('.js-wxqr-wrap');
+  var wxQrImgs = document.querySelectorAll('.js-wxqr');
+  if (C.WX_QR) {
+    for (var q = 0; q < wxQrImgs.length; q++) {
+      wxQrImgs[q].src = C.WX_QR;
+      wxQrImgs[q].onerror = function () { var w = this.closest('.wxqr') || this.parentNode; if (w) w.style.display = 'none'; };
+    }
+  } else {
+    if (wxQrWraps) { for (var q2 = 0; q2 < wxQrWraps.length; q2++) wxQrWraps[q2].style.display = 'none'; }
   }
 
   /* ---------- 6. 弹窗 ---------- */
