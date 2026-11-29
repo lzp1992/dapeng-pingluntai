@@ -248,6 +248,14 @@ ul,ol{margin:0;padding:0;list-style:none}
   .contact{padding:66px 0 44px}
   .contact h2{font-size:30px}
 }
+@media(max-width:560px){
+  /* 窄屏：两个码各占半屏太挤，改上下单列，单码放大到 200，便于微信长按识别 */
+  .qrgrid{grid-template-columns:1fr;gap:14px;margin-top:18px}
+  .qrbox{padding:16px}
+  .qrbox img{max-width:200px}
+  .qrbox__lab{margin-top:12px;font-size:13px}
+  .qrbox__sub{font-size:11.5px;line-height:1.65}
+}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}

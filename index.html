@@ -409,9 +409,14 @@ section[id],div[id]{scroll-margin-top:82px}
   details.faq summary{font-size:15px;padding:18px 2px}
   details.faq .answer{padding:0 10px 20px 2px;font-size:14px}
   .modal__card{padding:26px 20px}
-  .pay-block{gap:18px;padding:20px}
-  .pay-qr{width:148px;height:148px}
+  .pay-block{gap:16px;padding:20px;flex-direction:column;align-items:stretch}
+  .pay-block__txt{flex:1 1 auto;width:100%}
+  .pay-qr{width:148px;height:148px;margin:0 auto}
   .wxqr__img{width:132px;height:132px}
+  /* 窄屏：客服码改成「码 + 说明」横排，通栏放在付款说明下方，避免缩成角落小图 */
+  .wxqr{flex-direction:row;justify-content:center;align-items:center;gap:14px;width:100%;margin-top:2px;padding-top:16px;border-top:1px dashed var(--line)}
+  .wxqr__img{width:124px;height:124px}
+  .wxqr__cap{text-align:left;font-size:12.5px;line-height:1.7}
   .pay-qr-ph{width:108px;height:108px}
   /* 表格转卡片 */
   table.cmp thead{display:none}
@@ -424,6 +429,11 @@ section[id],div[id]{scroll-margin-top:82px}
   table.cmp td.us{background:#F4F8FE;border-radius:12px;padding:12px 14px;margin-top:6px}
   table.cmp td.us::before{color:var(--accent)}
   .cmp-wrap{border-radius:18px}
+}
+@media(max-width:380px){
+  /* 超窄屏（320/SE）码与文案并排会挤，改回上下居中 */
+  .wxqr{flex-direction:column;gap:10px}
+  .wxqr__cap{text-align:center}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
