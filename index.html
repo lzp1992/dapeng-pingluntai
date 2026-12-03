@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>大鹏评论台 · 抖音评论区的客户，接住一个是一个</title>
-<meta name="description" content="大鹏评论台是本地 Windows 客户端：关键词命中后把评论收进待确认队列，配好话术你点一下确认就回过去。不漏人、不说错话，还有线索台账。一机一码，一次性买断。">
+<title>察言（原大鹏评论台） · 抖音评论区的客户，接住一个是一个</title>
+<meta name="description" content="察言（原大鹏评论台）是本地 Windows 客户端：先免费试用 48 小时，关键词命中后把评论收进待确认队列，配好话术你点一下确认就回过去。不漏人、不说错话，还有线索台账。一机一码，一次性买断。">
 <meta name="theme-color" content="#0B2A5B">
 
 <!-- ==================================================================
@@ -27,7 +27,7 @@ var CONFIG = {
   WX_QR: 'wx-qr.png',
 
   /* 产品版本号：显示在页脚 */
-  VERSION: 'v0.2.8',
+  VERSION: 'v0.2.17',
 
   /* 价格（元）：只保留 4 个真实可交付的收费点，改这里，页面所有价格同步更新
      SINGLE 单机版买断（含首年 1 次免费换绑）
@@ -492,7 +492,7 @@ section[id],div[id]{scroll-margin-top:82px}
 <!-- ============ 顶部导航 ============ -->
 <header class="nav">
   <div class="wrap nav__in">
-    <a class="logo" href="#top"><span class="logo__mark">鹏</span>大鹏评论台</a>
+    <a class="logo" href="#top"><span class="logo__mark">察</span>察言</a>
     <nav class="nav__menu">
       <a href="#what">是什么</a>
       <a href="#who">适合谁</a>
@@ -517,7 +517,8 @@ section[id],div[id]{scroll-margin-top:82px}
     <div>
       <span class="kicker kicker--onDark">本地客户端 · 一机一码买断 · 数据只存本机</span>
       <h1>客户不是不来，<br>是你<em>没接住</em></h1>
-      <p class="hero__sub">抖音上同行和同类热门视频的公开评论区里，问价、问地址、问还有没有货的人，一条条都在。大鹏评论台按你的行业词把它们找出来，先给视频的问价意图打分，再把命中的人收进队列——配好话术，你点一下确认就回过去，不漏人，不说错话，还有台账。</p>
+      <p class="hero__sub">抖音上同行和同类热门视频的公开评论区里，问价、问地址、问还有没有货的人，一条条都在。察言按你的行业词把它们找出来，先给视频的问价意图打分，再把命中的人收进队列——配好话术，你点一下确认就回过去，不漏人，不说错话，还有台账。</p>
+      <p class="hero__trial" style="margin:0 0 18px;font-weight:700;color:#FFD36B">48 小时免费体验：评论 150 条/日、采集 50 条/日 · 跑通一轮再决定买不买</p>
       <div class="hero__btns">
         <a class="btn btn--light" href="#pricing">立即获取 →</a>
         <a class="btn btn--ghost" href="#feature">看它怎么工作</a>
@@ -647,7 +648,7 @@ section[id],div[id]{scroll-margin-top:82px}
         <li><i>✕</i><span>想守着自己账号评论区、等客户来问再接住的——它的输入是他人 / 同行的公开评论区，没有自己评论区监控。</span></li>
         <li><i>✕</i><span>要多账号矩阵、或多平台投放的——当前是单账号、只做抖音，没有多账号托管；要多开只能一台电脑买一个授权、逐台授权。</span></li>
         <li><i>✕</i><span>只想知道能不能涨粉的——它不产流量、不做数据，只把已经在问价的人捞出来接住。</span></li>
-        <li><i>✕</i><span>要全自动、无人值守的——每条发出前都得你本人点确认，这是故意的。</span></li>
+        <li><i>✕</i><span>要放着不管、自己跑量的——每条发出前都得你本人点确认，这是故意的。</span></li>
         <li><i>✕</i><span>刚注册、还没发过内容、权重是零的号——先养到正常再上，别一上来就高强度互动。</span></li>
         <li><i>✕</i><span>行业词过于宽泛的（“服务”“好物”“推荐”这类）——搜出来的片子对不上人，打分也会一直偏低。</span></li>
       </ul>
@@ -697,7 +698,7 @@ section[id],div[id]{scroll-margin-top:82px}
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">what it is not</span>
-      <h2 class="h2">它不替你刷评论，它帮你接住人</h2>
+      <h2 class="h2">它不替你代发评论，它帮你接住人</h2>
       <p class="lead">这个工具只做一件事：把值得回的评论挑出来、把话说对、把人记下来。发不发、怎么发，由你本人决定。</p>
     </div>
     <div class="stance">
@@ -738,7 +739,7 @@ section[id],div[id]{scroll-margin-top:82px}
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">what's inside</span>
-      <h2 class="h2">七件事，界面里都有</h2>
+      <h2 class="h2">九件事，界面里都有</h2>
       <p class="lead">下面每一条都能在客户端里点开看到，参数就是出厂默认值，没有隐藏功能。</p>
     </div>
     <div class="grid grid-3" style="margin-top:34px">
@@ -751,6 +752,20 @@ section[id],div[id]{scroll-margin-top:82px}
       </article>
 
       <article class="card fcard">
+        <div class="fcard__icon">二</div>
+        <h3>二级评论</h3>
+        <p>客户在你回过的评论下面又追问一句，这类「二级评论」也能接住：按触发词模糊匹配收进队列，回不回、怎么回，仍然逐条由你本人确认才发。追问多少、在哪条视频下追问，统计里能直接看到。</p>
+        <div class="fcard__param">可选功能 · 按触发词模糊匹配 · 逐条由你本人确认</div>
+      </article>
+
+      <article class="card fcard">
+        <div class="fcard__icon">雷</div>
+        <h3>评论雷达</h3>
+        <p>盯住同行与同类视频评论区的变化，把新冒出来的问价人挑出来，按问价意图给个先后顺序，你从最像客户的往下看。它只负责找人和排序，关注和私信你自己点。</p>
+        <div class="fcard__param">可选功能 · 按问价意图排序 · 不代替你操作账号</div>
+      </article>
+
+      <article class="card fcard">
         <div class="fcard__icon">话</div>
         <h3>话术模板</h3>
         <p>按场景建模板：问价、问货、问地址、问售后。变量占位填一次，弹出来的就是完整句子，改一句就能发。</p>
@@ -760,36 +775,36 @@ section[id],div[id]{scroll-margin-top:82px}
       <article class="card fcard">
         <div class="fcard__icon">词</div>
         <h3>规则组</h3>
-        <p>以视频为单位盯评论，只看命中你规则组里关键词的那几条。想放宽就加词，想收紧就删词，改完立即生效。</p>
+        <p>以视频为单位盯评论，只看命中你规则组里关键词的那几条。规则组可以一句话让 AI 生成，也能存成行业模板反复用；想放宽就加词，想收紧就删词，改完立即生效。</p>
         <div class="fcard__param">按视频配置 · 单次搜索最多 <b>6</b> 个词（硬上限）</div>
       </article>
 
       <article class="card fcard">
         <div class="fcard__icon">账</div>
         <h3>线索台账</h3>
-        <p>进过队列的人都记下来：昵称、原评论、回过的内容、次数。同一视频的同一用户只算一条，累计不重复。</p>
-        <div class="fcard__param">台账上限 <b>3000</b> 条 · 同视频 + 同用户自动合并</div>
+        <p>进过队列的人都记下来：昵称、原评论、回过的内容、次数，每条都能补写备注。同一视频的同一用户只算一条，累计不重复；台账可导出 CSV（备注带在第 9 列），触达状态另有一份记录可单独导出。关注和私信仍由你本人操作。</p>
+        <div class="fcard__param">台账上限 <b>3000</b> 条 · 同视频 + 同用户自动合并 · 支持备注与 CSV 导出</div>
       </article>
 
       <article class="card fcard">
         <div class="fcard__icon">题</div>
         <h3>高频统计</h3>
         <p>把问得最多的问题排出来，直接当下一批选题。评论里反复出现的疑问，本来就是最好的内容方向。</p>
-        <div class="fcard__param">默认统计 <b>10</b> 类主题 · 每类取前 <b>20</b> 个词</div>
+        <div class="fcard__param">按评论原话自动归类排序 · 只做看板，不给固定词表</div>
       </article>
 
       <article class="card fcard">
         <div class="fcard__icon">限</div>
         <h3>发送设置</h3>
         <p>每条视频最多回几条、每批最多回几条、要不要跳过作者本人——都在「发送设置」里，随时能调。<span style="color:var(--warn);font-weight:700">默认是逐条确认：每条都要你本人点通过才发。界面里另有一个默认关闭的「直接发送模式」开关，只有你本人手动打开后才会按模板连续发出，我们不建议开。</span></p>
-        <div class="fcard__param">默认单视频 <b>1</b> 条 · 单批 <b>6</b> 条 · 跳过作者 <b>开</b></div>
+        <div class="fcard__param">单视频条数可设置 · 每批条数可设置（出厂保守默认）· 跳过作者默认开</div>
       </article>
 
       <article class="card fcard">
         <div class="fcard__icon">码</div>
         <h3>一机一码授权</h3>
-        <p>绿色免安装，解压就能开。授权绑定这一台电脑，换机器需要重新授权；离线也能启动，不用一直守着网络。</p>
-        <div class="fcard__param">当前版本 <b><span class="js-version">v0.2.8</span></b> · 买断制 · 一台电脑一码</div>
+        <p>绿色免安装，解压就能开。授权绑定这一台电脑，换机器需要重新授权；已激活用户可以离线使用，不用一直守着网络。试用额度需要联网校验，断网会切到离线额度（评论 30 条/日、采集 10 条/日）。</p>
+        <div class="fcard__param">当前版本 <b><span class="js-version">v0.2.17</span></b> · 买断制 · 一台电脑一码</div>
       </article>
 
     </div>
@@ -807,11 +822,11 @@ section[id],div[id]{scroll-margin-top:82px}
 
     <div class="cmp-wrap" style="margin-top:32px">
       <table class="cmp">
-        <caption class="visually-hidden">大鹏评论台与评论自动回复工具、群控云控软件的对比</caption>
+        <caption class="visually-hidden">察言（原大鹏评论台）与评论代发工具、群控云控软件的对比</caption>
         <thead>
           <tr>
             <th scope="col">对比项</th>
-            <th scope="col">大鹏评论台</th>
+            <th scope="col">察言（原大鹏评论台）</th>
             <th scope="col">评论自动回复工具</th>
             <th scope="col">群控 / 云控软件</th>
           </tr>
@@ -819,37 +834,37 @@ section[id],div[id]{scroll-margin-top:82px}
         <tbody>
           <tr>
             <th scope="row">回复由谁发出</th>
-            <td class="us" data-l="大鹏评论台"><strong>你本人确认后发出</strong>，每条都过一次你的眼睛</td>
+            <td class="us" data-l="察言"><strong>你本人确认后发出</strong>，每条都过一次你的眼睛</td>
             <td data-l="自动回复工具">配置好就自己发，你往往事后才知道</td>
             <td data-l="群控 / 云控">批量派发，一台机器管几十上百个号</td>
           </tr>
           <tr>
             <th scope="row">数据放在哪</th>
-            <td class="us" data-l="大鹏评论台">只存本机硬盘，<strong>不上传云端</strong>，卸载即走</td>
+            <td class="us" data-l="察言">只存本机硬盘，<strong>不上传云端</strong>，卸载即走</td>
             <td data-l="自动回复工具">多数要求登录账号，数据在服务商服务器</td>
             <td data-l="群控 / 云控">集中在云端后台，账号密码也交出去</td>
           </tr>
           <tr>
             <th scope="row">运行环境</th>
-            <td class="us" data-l="大鹏评论台">Windows 10 / 11 64 位，用本机已装的 Chrome</td>
+            <td class="us" data-l="察言">Windows 10 / 11 64 位，用本机已装的 Chrome</td>
             <td data-l="自动回复工具">网页后台或插件，依赖对方服务在线</td>
             <td data-l="群控 / 云控">需要额外设备、模拟器或云手机</td>
           </tr>
           <tr>
             <th scope="row">费用方式</th>
-            <td class="us" data-l="大鹏评论台"><strong>一次性买断，永久可用</strong>；不做订阅、不收年费（换机重装与可选的行业规则包另计）</td>
+            <td class="us" data-l="察言"><strong>一次性买断，永久可用</strong>；不做订阅、不收年费（换机重装与可选的行业规则包另计）</td>
             <td data-l="自动回复工具">按月按年订阅，停付就停用</td>
             <td data-l="群控 / 云控">按号按设备收费，越用越贵</td>
           </tr>
           <tr>
             <th scope="row">账号风险</th>
-            <td class="us" data-l="大鹏评论台">频次上限 + 人工确认，刻意把节奏压在人手范围</td>
+            <td class="us" data-l="察言">频次上限 + 人工确认，刻意把节奏压在人手范围</td>
             <td data-l="自动回复工具">高频机械回复，容易被判定为异常行为</td>
             <td data-l="群控 / 云控">属于平台明令打击的操作方式</td>
           </tr>
           <tr>
             <th scope="row">适合谁</th>
-            <td class="us" data-l="大鹏评论台">自己一个人做号、做店、做咨询，想把咨询接住的人</td>
+            <td class="us" data-l="察言">自己一个人做号、做店、做咨询，想把咨询接住的人</td>
             <td data-l="自动回复工具">只想挂机、不在意回复质量的场景</td>
             <td data-l="群控 / 云控">矩阵号操盘团队（本文不推荐个人使用）</td>
           </tr>
@@ -857,7 +872,7 @@ section[id],div[id]{scroll-margin-top:82px}
       </table>
     </div>
 
-    <p class="cmp-note"><b>说清楚一点：</b>本工具不做批量自动评论，不做脚本挂机，不做群控多开，也不能替你规避平台的任何规则限制。它只是把你本来要一条条手打的话，变成“看一眼、点一下”就发出去；回复的节奏和条数，仍然受平台规则和你自己的设置约束。</p>
+    <p class="cmp-note"><b>说清楚一点：</b>本工具不做批量代发评论，不做脚本挂机，不做群控多开，也不能替你规避平台的任何规则限制。它只是把你本来要一条条手打的话，变成“看一眼、点一下”就发出去；回复的节奏和条数，仍然受平台规则和你自己的设置约束。</p>
   </div>
 </section>
 
@@ -925,8 +940,8 @@ section[id],div[id]{scroll-margin-top:82px}
       </div>
       <div class="fstep">
         <div class="fstep__n">02</div>
-        <h3>绑定授权</h3>
-        <p>首次启动读取本机机器码，配合授权码激活。一个授权码对应一台电脑，换机器要重新授权。</p>
+        <h3>先试用，再激活</h3>
+        <p>首次启动自动发放 48 小时体验额度，评论 150 条/日、采集 50 条/日，不用先给授权码；额度到期后填授权码激活，激活后不限条数。一个授权码对应一台电脑，一码一机，换机器要重新授权。</p>
       </div>
       <div class="fstep">
         <div class="fstep__n">03</div>
@@ -945,7 +960,7 @@ section[id],div[id]{scroll-margin-top:82px}
         <h3>装好之后，活儿都在「流程」页里</h3>
         <span>pipeline</span>
       </div>
-      <p class="prereq__lead">客户端左侧「工具台」是五个看板（待确认队列、线索台账、高频统计、话术模板、发送设置）；真正一单活从头走到尾的，是「流程」页。</p>
+      <p class="prereq__lead">客户端左侧「工具台」是若干看板（待确认队列、二级评论、评论雷达、线索台账、高频统计、话术模板、发送设置等）；真正一单活从头走到尾的，是「流程」页；「获客」与「回复中台」是独立入口，不在工具台里。</p>
       <ul class="prereq__list">
         <li><b>① 跑前检查：</b>环境、Chrome、登录状态、授权、话术模板，缺哪项就提示哪项，红项没解决不让你往下跑。</li>
         <li><b>② 选片打标：</b>填行业词（单次搜索最多 6 个词）搜同类与同行的公开视频，按问价意图给片子打分，筛出值得盯的。</li>
@@ -970,7 +985,7 @@ section[id],div[id]{scroll-margin-top:82px}
     <div class="price-grid">
       <div class="pmain">
         <span class="pmain__tag">主推 · 单机版</span>
-        <h3>大鹏评论台 · 单机买断</h3>
+        <h3>察言 · 单机买断</h3>
         <div class="pmain__price">
           <span class="big p-num">¥<span class="js-price" data-p="SINGLE">298</span></span>
           <span class="unit p-num">一台电脑 · 买断永久可用</span>
@@ -978,7 +993,7 @@ section[id],div[id]{scroll-margin-top:82px}
         </div>
         <p class="pmain__old p-num">含首年 <b style="color:#fff">1 次免费换绑</b>（换电脑、重装系统导致的机器码变化都算）</p>
         <ul>
-          <li><i>·</i>完整功能：待确认队列、话术模板、规则组、线索台账、高频统计、发送设置</li>
+          <li><i>·</i>完整功能：待确认队列、二级评论、评论雷达、话术模板、规则组、线索台账、高频统计、发送设置</li>
           <li><i>·</i>一机一码：一台电脑一个授权码，授权不限制使用时长</li>
           <li><i>·</i>买断后不收年费、不做订阅，不会因为没续费而停用</li>
           <li><i>·</i>含一次远程安装协助（工作日，预约后安排）</li>
@@ -1092,7 +1107,7 @@ section[id],div[id]{scroll-margin-top:82px}
     <div class="faq-list">
       <details class="faq" open>
         <summary>它是自动回复软件吗？会不会自己把评论发出去？</summary>
-        <div class="answer"><b>不是。</b>默认是逐条确认：每条评论都要你本人点通过才发——没有“无人值守”模式，也不会替你批量评论。命中关键词的评论进到待确认队列，弹窗里给出按模板写好的句子，你点确认它才发；<b>180 秒</b>没处理就自己跳过、不会发送。界面里另有一个<b>默认关闭</b>的「直接发送模式」开关，打开后才会按模板连续发出，风险由开启的人承担，我们不建议开。</div>
+        <div class="answer"><b>不是。</b>默认是逐条确认：每条评论都要你本人点通过才发——没有「放着不管自己跑」的模式，也不会替你批量评论。命中关键词的评论进到待确认队列，弹窗里给出按模板写好的句子，你点确认它才发；<b>180 秒</b>没处理就自己跳过、不会发送。界面里另有一个<b>默认关闭</b>的「直接发送模式」开关，打开后才会按模板连续发出，风险由开启的人承担，我们不建议开。</div>
       </details>
 
       <details class="faq">
@@ -1102,7 +1117,7 @@ section[id],div[id]{scroll-margin-top:82px}
 
       <details class="faq">
         <summary>我的数据会不会被上传？</summary>
-        <div class="answer">不会。评论、话术、线索台账全部保存在这台电脑本地，<b>不上传云端</b>，也不经过我们的服务器。卸载时删掉程序目录即可，需要留档请自行备份目录内的数据文件。</div>
+        <div class="answer">不会。评论、话术、线索台账全部保存在这台电脑本地，<b>不上传云端</b>，也不经过我们的服务器；额度校验需要联网，但评论、话术、台账数据始终只存本机。卸载时删掉程序目录即可，需要留档请自行备份目录内的数据文件。</div>
       </details>
 
       <details class="faq">
@@ -1143,7 +1158,7 @@ section[id],div[id]{scroll-margin-top:82px}
   <div class="wrap">
     <div class="footer__top">
       <div>
-        <div class="footer__brand"><span class="logo__mark">鹏</span>大鹏评论台</div>
+        <div class="footer__brand"><span class="logo__mark">察</span>察言（原大鹏评论台）</div>
         <p class="footer__desc">本地运行的抖音评论处理客户端，单账号、只做抖音。按行业词找到同类与同行的公开视频，把评论区里问价、问地址、问有没有货的人收进队列，配好话术，由你本人逐条确认后回复，并把线索记进台账。</p>
       </div>
       <div class="footer__links">
@@ -1162,8 +1177,8 @@ section[id],div[id]{scroll-margin-top:82px}
       软件按“现状”提供，价格、功能与默认参数以本文及客户端内说明为准；如有调整，以最新说明为准。
     </p>
     <div class="footer__meta">
-      <span>版本 <span class="js-version">v0.2.8</span> · 一机一码 · 一次性买断</span>
-      <span>© <span id="y">2026</span> 大鹏评论台</span>
+      <span>版本 <span class="js-version">v0.2.17</span> · 一机一码 · 一次性买断</span>
+      <span>© <span id="y">2026</span> 察言</span>
     </div>
   </div>
 </footer>
@@ -1371,7 +1386,7 @@ section[id],div[id]{scroll-margin-top:82px}
       var d = new Date();
       var mc = ogMachine();
       return [
-        '【大鹏评论台 · 下单信息】',
+        '【察言 · 下单信息】',
         '订单号：' + ogId,
         '版本：' + ogCurName,
         '金额：' + ogAmountText(),
